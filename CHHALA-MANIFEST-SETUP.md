@@ -17,7 +17,7 @@ Product IDs used by the storefront and database:
 1. In a brand-new Supabase project, run `supabase/schema.sql` first to create the base catalogue, image, review and admin tables/policies. If the project already has these tables, inspect its schema first; do not blindly replace existing policies or data.
 2. Run `supabase/chhala-admin-migration.sql` to add the CHHALA order/admin support and private payment screenshot bucket.
 3. Create/confirm a **public** Storage bucket named `product-images`.
-4. Upload every full-size image and thumbnail from your source asset folder, preserving the exact object paths in the manifest. For example, the object path must be `bags/amore/amore_01.webp`, not just `amore_01.webp`. The manifest lists the paths; it does not contain the binary image files.
+4. Upload every full-size image and thumbnail from your source asset folder, preserving the exact flat object paths in the manifest. For example, the object path must be `bags/amore_01.webp` (not `bags/amore/amore_01.webp`). Product images are stored directly inside their category folder; lookbook images are directly inside `lookbook/`; thumbnails remain directly inside `thumbs/`. The manifest lists the paths; it does not contain the binary image files.
 5. After upload, run `supabase/chhala-manifest-catalogue.sql`. This deactivates the old sample hoodie/tee product IDs, creates the ten manifest products, adds their image paths to `public.product_images`, and stores the lookbook collection paths in `public.lookbook_media`. It does not delete historical orders.
 6. Set actual selling prices in `public.products.price` before accepting orders. Prices are intentionally NULL because no retail prices were provided. The storefront displays “Price to be confirmed” and disables add-to-bag until a price is set.
 
@@ -54,7 +54,7 @@ Add your admin's Supabase Auth user UUID to `public.admins(user_id)`. Do not use
 
 ## Important launch checks
 
-- The storefront product images are resolved from the public `product-images` bucket using the manifest paths.
+- The storefront product images are resolved from the public `product-images` bucket using the flat category paths in the manifest (for example, `bags/amore_01.webp`).
 - The admin API resolves relative image paths from `public.product_images` into public Storage URLs.
 - The lookbook page reads the same JSON manifest and renders the three editorial collections.
 - The backend verifies product names and prices against Supabase; it does not trust browser-submitted prices.
