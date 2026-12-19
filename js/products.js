@@ -1,32 +1,38 @@
-/** CHHALA luxury product catalogue and archive media helpers. */
+/** CHHALA catalogue built from the supplied Supabase media manifest. */
+import { config } from './config.js';
+
 export const ARCHIVE_MEDIA = Object.freeze({
-  hero: 'assets/images/hero-bg.jpg',
-  lookbook: 'assets/images/lookbook.jpg',
+  hero: '',
+  lookbook: '',
   paymentQR: 'assets/images/qr.jpg',
 });
+
 export function getImageUrl(file) {
   if (!file) return '';
-  const value = String(file).replace(/^\/+/, '');
-  return value.startsWith('assets/') ? value : `assets/images/${value}`;
+  const path = String(file).replace(/^\\/+/, '');
+  const base = String(config.supabaseUrl || '').replace(/\\/+$/, '');
+  if (!base) return path;
+  return `${base}/storage/v1/object/public/product-images/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
+
 const records = [
-  ['h1','Money Comes Back Hoodie','Outerwear',18999,'#e6e2da',['h1a.jpg','h1b.jpg'],'A statement hoodie from the CHHALA collection.'],
-  ['h2','Stoli Navy Hoodie','Outerwear',17999,'#1a2530',['h2a.jpg','h2b.jpg'],'A refined navy hoodie with an understated silhouette.'],
-  ['h3','Good Luck Burgundy Hoodie','Outerwear',17999,'#4a1c24',['h3a.jpg','h3b.jpg','h3c.jpg'],'A burgundy graphic hoodie from the CHHALA collection.'],
-  ['h4','Botanical Art Hoodie','Outerwear',18999,'#e6e2da',['h4a.jpg','h4b.jpg','h4c.jpg'],'An art-led hoodie featuring botanical artwork.'],
-  ['c1','Premium Collar Sweatshirt','Outerwear',14999,'#dfe5e8',['c1.jpg','c2.jpg','c3.jpg','c4.jpg','c5.jpg','c6.jpg'],'A premium sweatshirt with a contrasting collar.'],
-  ['s1','Baggy Sweatpants','Bottoms',12999,'#d9dfe4',['s1.jpg'],'Relaxed-fit sweatpants from the CHHALA collection.'],
-  ['t1','Move On Tee','Tops',7999,'#8c7b6b',['t1.jpg'],'An oversized tee with a typographic back print.'],
-  ['t2','Matcha Tee','Tops',7999,'#8c7b6b',['t2.jpg'],'A graphic tee with a handwritten-inspired design.'],
-  ['t3','Bad Choices Tee','Tops',7999,'#4a4a4a',['t3.jpg'],'A graphic tee with an expressive statement.'],
-  ['t4','Line Art Intuition Tee','Tops',7999,'#8c7b6b',[],'A graphic tee from the CHHALA collection.'],
-  ['t5','Blond Stripes Tee','Tops',7999,'#d9d2c5',[],'A striped tee from the CHHALA collection.'],
-  ['t6','Ace Leopard Tee','Tops',7999,'#8c7b6b',[],'A graphic tee from the CHHALA collection.'],
-  ['t7','Modernity Tee','Tops',7999,'#4a4a4a',[],'A graphic tee from the CHHALA collection.'],
+  ['bag-toscana-valley','Toscana Valley','Bags',['bags/toscana-valley/toscana-valley_01.webp','bags/toscana-valley/toscana-valley_02.webp'],'A considered everyday bag from the Toscana Valley collection.'],
+  ['bag-amore','Amore','Bags',['bags/amore/amore_01.webp','bags/amore/amore_02.webp','bags/amore/amore_03.webp','bags/amore/amore_04.webp'],'A statement bag from the Amore collection.'],
+  ['bag-quiet-beauty','Quiet Beauty','Bags',['bags/quiet-beauty/quiet-beauty_01.webp'],'A refined bag from the Quiet Beauty collection.'],
+  ['bag-tan-leather-tote','Tan Leather Tote','Bags',['bags/tan-leather-tote/tan-leather-tote_01.webp'],'A leather tote with a clean, considered silhouette.'],
+  ['gloves-second-skin','Second Skin','Gloves',['gloves/second-skin/second-skin_01.webp','gloves/second-skin/second-skin_02.webp','gloves/second-skin/second-skin_03.webp','gloves/second-skin/second-skin_04.webp','gloves/second-skin/second-skin_05.webp','gloves/second-skin/second-skin_06.webp'],'A fitted glove collection designed as a second skin.'],
+  ['jacket-bomber','Bomber','Jackets',['jackets/bomber/bomber_01.webp','jackets/bomber/bomber_02.webp','jackets/bomber/bomber_03.webp','jackets/bomber/bomber_04.webp','jackets/bomber/bomber_05.webp','jackets/bomber/bomber_06.webp','jackets/bomber/bomber_07.webp','jackets/bomber/bomber_08.webp'],'A modern take on a classic jacket silhouette.'],
+  ['jacket-tan-quilted-biker','Tan Quilted Biker','Jackets',['jackets/tan-quilted-biker/tan-quilted-biker_01.webp','jackets/tan-quilted-biker/tan-quilted-biker_02.webp','jackets/tan-quilted-biker/tan-quilted-biker_03.webp','jackets/tan-quilted-biker/tan-quilted-biker_04.webp','jackets/tan-quilted-biker/tan-quilted-biker_05.webp','jackets/tan-quilted-biker/tan-quilted-biker_06.webp','jackets/tan-quilted-biker/tan-quilted-biker_07.webp','jackets/tan-quilted-biker/tan-quilted-biker_08.webp'],'A quilted biker jacket in a warm tan finish.'],
+  ['jacket-trucker-fur-collar','Trucker Fur Collar','Jackets',['jackets/trucker-fur-collar/trucker-fur-collar_01.webp','jackets/trucker-fur-collar/trucker-fur-collar_02.webp','jackets/trucker-fur-collar/trucker-fur-collar_03.webp','jackets/trucker-fur-collar/trucker-fur-collar_04.webp','jackets/trucker-fur-collar/trucker-fur-collar_05.webp','jackets/trucker-fur-collar/trucker-fur-collar_06.webp','jackets/trucker-fur-collar/trucker-fur-collar_07.webp','jackets/trucker-fur-collar/trucker-fur-collar_08.webp','jackets/trucker-fur-collar/trucker-fur-collar_09.webp'],'A leather-and-denim-inspired jacket with a removable-look collar.'],
+  ['jacket-noir-biker','Noir Biker','Jackets',['jackets/noir-biker/noir-biker_01.webp','jackets/noir-biker/noir-biker_02.webp','jackets/noir-biker/noir-biker_03.webp','jackets/noir-biker/noir-biker_04.webp','jackets/noir-biker/noir-biker_05.webp','jackets/noir-biker/noir-biker_06.webp','jackets/noir-biker/noir-biker_07.webp','jackets/noir-biker/noir-biker_08.webp','jackets/noir-biker/noir-biker_09.webp','jackets/noir-biker/noir-biker_10.webp'],'A black biker jacket with considered detailing.'],
+  ['jacket-oxblood-biker','Oxblood Biker','Jackets',['jackets/oxblood-biker/oxblood-biker_01.webp','jackets/oxblood-biker/oxblood-biker_02.webp','jackets/oxblood-biker/oxblood-biker_03.webp','jackets/oxblood-biker/oxblood-biker_04.webp','jackets/oxblood-biker/oxblood-biker_05.webp','jackets/oxblood-biker/oxblood-biker_06.webp','jackets/oxblood-biker/oxblood-biker_07.webp','jackets/oxblood-biker/oxblood-biker_08.webp'],'An oxblood biker jacket with a distinctive finish.'],
 ];
-export const products = Object.freeze(records.map(([id,name,category,price,tone,files,description]) => ({
-  id, name, category, price, compareAt: null, tone, images: files.map(getImageUrl),
-  sizes: category === 'Tops' ? ['Free Size'] : ['S','M','L','XL'], description,
+
+export const products = Object.freeze(records.map(([id,name,category,files,description]) => ({
+  id, name, category, price: null, compareAt: null, tone: '#d9d2c5',
+  images: files.map(getImageUrl), imagePaths: [...files],
+  sizes: category === 'Bags' ? ['One Size'] : category === 'Gloves' ? ['S','M','L'] : ['S','M','L','XL'],
+  description,
 })));
 export function getProducts() { return [...products]; }
 export function getProduct(id) { return products.find(item => item.id === id) ?? null; }
