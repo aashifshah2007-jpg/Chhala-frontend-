@@ -9,6 +9,6 @@ export const config = Object.freeze({
     { id: 'bank', label: 'Bank transfer', instructions: 'Scan the store QR, pay, then upload your screenshot or PDF.' },
   ],
   features: { search: true, sort: true },
-  orders: { endpoint: 'https://basic-backend-moaq.onrender.com', mock: false },
+  orders: { endpoint: 'PASTE_CHHALA_BACKEND_RENDER_URL', mock: false },
   admin: { supabaseUrl: '', supabaseAnonKey: '' },
 });
