@@ -15,19 +15,20 @@ set active=false
 where id in ('h1','h2','h3','h4','c1','s1','t1','t2','t3','t4','t5','t6','t7');
 
 insert into public.products (id,name,category,price,description,active) values
-('bag-toscana-valley','Toscana Valley','Bags',null,'A considered everyday bag from the Toscana Valley collection.',true),
-('bag-amore','Amore','Bags',null,'A statement bag from the Amore collection.',true),
-('bag-quiet-beauty','Quiet Beauty','Bags',null,'A refined bag from the Quiet Beauty collection.',true),
-('bag-tan-leather-tote','Tan Leather Tote','Bags',null,'A leather tote with a clean, considered silhouette.',true),
-('gloves-second-skin','Second Skin','Gloves',null,'A fitted glove collection designed as a second skin.',true),
-('jacket-bomber','Bomber','Jackets',null,'A modern take on a classic jacket silhouette.',true),
-('jacket-tan-quilted-biker','Tan Quilted Biker','Jackets',null,'A quilted biker jacket in a warm tan finish.',true),
-('jacket-trucker-fur-collar','Trucker Fur Collar','Jackets',null,'A leather-and-denim-inspired jacket with a removable-look collar.',true),
-('jacket-noir-biker','Noir Biker','Jackets',null,'A black biker jacket with considered detailing.',true),
-('jacket-oxblood-biker','Oxblood Biker','Jackets',null,'An oxblood biker jacket with a distinctive finish.',true)
+('bag-toscana-valley','Toscana Valley','Bags',5800,'A considered everyday silhouette with room for the essentials. Its understated profile brings a quiet finish to daily dressing.',true),
+('bag-amore','Amore','Bags',4900,'A statement-making shape for days that call for a little more character. It brings an expressive note to an everyday edit.',true),
+('bag-quiet-beauty','Quiet Beauty','Bags',6500,'A refined, understated piece with a clean visual presence. It sits naturally alongside everyday and occasion looks.',true),
+('bag-tan-leather-tote','Tan Leather Tote','Bags',5600,'A warm-toned classic with a simple, versatile silhouette. An easy companion for daily routines and considered styling.',true),
+('gloves-second-skin','Second Skin','Gloves',3900,'A close-fitting silhouette designed for a streamlined finish. A distinctive accessory for cooler days and considered layering.',true),
+('jacket-bomber','Bomber','Jackets',7900,'A familiar jacket shape with a contemporary point of view. Designed to bring structure and character to everyday looks.',true),
+('jacket-tan-quilted-biker','Tan Quilted Biker','Jackets',8900,'A biker-inspired silhouette in a warm tan tone. Quilted detailing gives this piece a distinctive place in the CHHALA edit.',true),
+('jacket-trucker-fur-collar','Trucker Fur Collar','Jackets',10500,'A relaxed trucker-inspired shape with a contrasting collar detail. An expressive layer for adding character to everyday dressing.',true),
+('jacket-noir-biker','Noir Biker','Jackets',9500,'A classic biker profile in a deep noir finish. Clean lines and considered details create a confident everyday layer.',true),
+('jacket-oxblood-biker','Oxblood Biker','Jackets',8200,'A biker-inspired silhouette in a rich oxblood tone. A deeper colour choice for adding warmth and character to an outfit.',true)
 on conflict (id) do update set
   name=excluded.name,
   category=excluded.category,
+  price=excluded.price,
   description=excluded.description,
   active=true;
 
