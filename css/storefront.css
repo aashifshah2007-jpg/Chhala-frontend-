@@ -110,3 +110,6 @@ dialog[open]{animation:chhala-dialog-in .38s cubic-bezier(.2,.8,.2,1) both}
 .review-form input,.review-form select,.review-form textarea{width:100%;padding:11px;border:1px solid var(--line);background:#fffdfc;color:var(--chhala-espresso);font:inherit}
 .review-form textarea{resize:vertical}
 .review-feedback{min-height:18px;color:var(--chhala-cognac);font-size:12px}
+
+.card__stock{display:block;margin-top:4px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--chhala-cognac)}
+.stock-status{margin:10px 0;color:var(--chhala-cognac);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
