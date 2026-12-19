@@ -2,7 +2,7 @@ import { config } from './config.js';
 import { esc } from './format.js';
 
 const root = document.getElementById('lookbook-gallery');
-const base = String(config.supabaseUrl || '').replace(/\\/+$/, '');
+const base = String(config.supabaseUrl || '').replace(/\/+$/, '');
 const publicUrl = path => base ? `${base}/storage/v1/object/public/product-images/${path.split('/').map(encodeURIComponent).join('/')}` : '';
 try {
   const response = await fetch('./data/chhala-media-manifest.json');
