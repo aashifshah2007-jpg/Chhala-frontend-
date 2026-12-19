@@ -6,7 +6,8 @@
     "collection": "toscana-valley",
     "width": 720,
     "height": 1280,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P01_bag_from-valley-toscana-with-love_cover.jpg"
   },
   {
     "file": "bags/toscana-valley/toscana-valley_02.webp",
@@ -15,7 +16,8 @@
     "collection": "toscana-valley",
     "width": 720,
     "height": 1280,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P02_bag_meet-amore_cover.jpg"
   },
   {
     "file": "bags/amore/amore_01.webp",
@@ -24,7 +26,8 @@
     "collection": "amore",
     "width": 720,
     "height": 1280,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P03_bag_amore-more-ways-than-one_cover.jpg"
   },
   {
     "file": "bags/amore/amore_02.webp",
@@ -33,7 +36,8 @@
     "collection": "amore",
     "width": 720,
     "height": 1280,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P04_bag_your-whats-my-bag-inspiration_cover.jpg"
   },
   {
     "file": "bags/amore/amore_03.webp",
@@ -42,7 +46,8 @@
     "collection": "amore",
     "width": 1024,
     "height": 1365,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P06_bag_consider-very-pretty-dilemma_img01.jpg"
   },
   {
     "file": "bags/amore/amore_04.webp",
@@ -51,7 +56,8 @@
     "collection": "amore",
     "width": 1086,
     "height": 1448,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P06_bag_consider-very-pretty-dilemma_img03.jpg"
   },
   {
     "file": "bags/quiet-beauty/quiet-beauty_01.webp",
@@ -60,7 +66,8 @@
     "collection": "quiet-beauty",
     "width": 640,
     "height": 1136,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P05_bag_quiet-beauty-ordinary-day-ft-thuli_cover.jpg"
   },
   {
     "file": "bags/tan-leather-tote/tan-leather-tote_01.webp",
@@ -69,7 +76,8 @@
     "collection": "tan-leather-tote",
     "width": 1443,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P16_bag_well-worth-hang_img01.jpg"
   },
   {
     "file": "gloves/second-skin/second-skin_01.webp",
@@ -78,7 +86,8 @@
     "collection": "second-skin",
     "width": 1086,
     "height": 1448,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P08_gloves_new-skin-your-hands_img01.jpg"
   },
   {
     "file": "gloves/second-skin/second-skin_02.webp",
@@ -87,7 +96,8 @@
     "collection": "second-skin",
     "width": 1086,
     "height": 1448,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P08_gloves_new-skin-your-hands_img02.jpg"
   },
   {
     "file": "gloves/second-skin/second-skin_03.webp",
@@ -96,7 +106,8 @@
     "collection": "second-skin",
     "width": 1086,
     "height": 1448,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P08_gloves_new-skin-your-hands_img03.jpg"
   },
   {
     "file": "gloves/second-skin/second-skin_04.webp",
@@ -105,7 +116,8 @@
     "collection": "second-skin",
     "width": 1086,
     "height": 1448,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P08_gloves_new-skin-your-hands_img04.jpg"
   },
   {
     "file": "gloves/second-skin/second-skin_05.webp",
@@ -114,7 +126,8 @@
     "collection": "second-skin",
     "width": 1086,
     "height": 1448,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P08_gloves_new-skin-your-hands_img05.jpg"
   },
   {
     "file": "gloves/second-skin/second-skin_06.webp",
@@ -123,7 +136,8 @@
     "collection": "second-skin",
     "width": 1051,
     "height": 1402,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P08_gloves_new-skin-your-hands_img06.jpg"
   },
   {
     "file": "lookbook/noir-street/noir-street_01.webp",
@@ -132,7 +146,8 @@
     "collection": "noir-street",
     "width": 1407,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P07_collab_how-you-do-leather_img01.jpg"
   },
   {
     "file": "lookbook/noir-street/noir-street_02.webp",
@@ -141,7 +156,8 @@
     "collection": "noir-street",
     "width": 1407,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P07_collab_how-you-do-leather_img02.jpg"
   },
   {
     "file": "lookbook/noir-street/noir-street_03.webp",
@@ -150,7 +166,8 @@
     "collection": "noir-street",
     "width": 1407,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P07_collab_how-you-do-leather_img03.jpg"
   },
   {
     "file": "lookbook/noir-street/noir-street_04.webp",
@@ -159,7 +176,8 @@
     "collection": "noir-street",
     "width": 1407,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P07_collab_how-you-do-leather_img04.jpg"
   },
   {
     "file": "lookbook/noir-street/noir-street_05.webp",
@@ -168,7 +186,8 @@
     "collection": "noir-street",
     "width": 1407,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P07_collab_how-you-do-leather_img05.jpg"
   },
   {
     "file": "lookbook/noir-street/noir-street_06.webp",
@@ -177,7 +196,8 @@
     "collection": "noir-street",
     "width": 640,
     "height": 1136,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P09_collab_hunchau-ta_cover.jpg"
   },
   {
     "file": "lookbook/cafe-hours/cafe-hours_01.webp",
@@ -186,7 +206,8 @@
     "collection": "cafe-hours",
     "width": 1350,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P10_other_finding-little-peace-between-pages_img01.jpg"
   },
   {
     "file": "lookbook/cafe-hours/cafe-hours_02.webp",
@@ -195,7 +216,8 @@
     "collection": "cafe-hours",
     "width": 1350,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P10_other_finding-little-peace-between-pages_img02.jpg"
   },
   {
     "file": "lookbook/cafe-hours/cafe-hours_03.webp",
@@ -204,7 +226,8 @@
     "collection": "cafe-hours",
     "width": 1350,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P10_other_finding-little-peace-between-pages_img03.jpg"
   },
   {
     "file": "lookbook/cafe-hours/cafe-hours_04.webp",
@@ -213,7 +236,8 @@
     "collection": "cafe-hours",
     "width": 1350,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P10_other_finding-little-peace-between-pages_img04.jpg"
   },
   {
     "file": "lookbook/stair-light/stair-light_01.webp",
@@ -222,7 +246,8 @@
     "collection": "stair-light",
     "width": 1350,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P11_collab_challenge-was-hot-chocolate-but-make_img01.jpg"
   },
   {
     "file": "lookbook/stair-light/stair-light_02.webp",
@@ -231,7 +256,8 @@
     "collection": "stair-light",
     "width": 1350,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P11_collab_challenge-was-hot-chocolate-but-make_img02.jpg"
   },
   {
     "file": "lookbook/stair-light/stair-light_03.webp",
@@ -240,7 +266,8 @@
     "collection": "stair-light",
     "width": 1351,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P11_collab_challenge-was-hot-chocolate-but-make_img03.jpg"
   },
   {
     "file": "lookbook/stair-light/stair-light_04.webp",
@@ -249,7 +276,8 @@
     "collection": "stair-light",
     "width": 1351,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P11_collab_challenge-was-hot-chocolate-but-make_img04.jpg"
   },
   {
     "file": "jackets/bomber/bomber_01.webp",
@@ -258,7 +286,8 @@
     "collection": "bomber",
     "width": 1438,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P12_jacket_classic-bomber-silhouette-just-elevated_img01.jpg"
   },
   {
     "file": "jackets/bomber/bomber_02.webp",
@@ -267,7 +296,8 @@
     "collection": "bomber",
     "width": 1439,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P12_jacket_classic-bomber-silhouette-just-elevated_img02.jpg"
   },
   {
     "file": "jackets/bomber/bomber_03.webp",
@@ -276,7 +306,8 @@
     "collection": "bomber",
     "width": 1439,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P12_jacket_classic-bomber-silhouette-just-elevated_img03.jpg"
   },
   {
     "file": "jackets/bomber/bomber_04.webp",
@@ -285,7 +316,8 @@
     "collection": "bomber",
     "width": 1443,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P13_jacket_leather-leather_img01.jpg"
   },
   {
     "file": "jackets/bomber/bomber_05.webp",
@@ -294,7 +326,8 @@
     "collection": "bomber",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P14_jacket_all-leather-down-ribs_img01.jpg"
   },
   {
     "file": "jackets/bomber/bomber_06.webp",
@@ -303,7 +336,8 @@
     "collection": "bomber",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P14_jacket_all-leather-down-ribs_img02.jpg"
   },
   {
     "file": "jackets/bomber/bomber_07.webp",
@@ -312,7 +346,8 @@
     "collection": "bomber",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P14_jacket_all-leather-down-ribs_img03.jpg"
   },
   {
     "file": "jackets/bomber/bomber_08.webp",
@@ -321,7 +356,8 @@
     "collection": "bomber",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P14_jacket_all-leather-down-ribs_img04.jpg"
   },
   {
     "file": "jackets/tan-quilted-biker/tan-quilted-biker_01.webp",
@@ -330,7 +366,8 @@
     "collection": "tan-quilted-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P15_jacket_cut-above-ordinary_img01.jpg"
   },
   {
     "file": "jackets/tan-quilted-biker/tan-quilted-biker_02.webp",
@@ -339,7 +376,8 @@
     "collection": "tan-quilted-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P15_jacket_cut-above-ordinary_img02.jpg"
   },
   {
     "file": "jackets/tan-quilted-biker/tan-quilted-biker_03.webp",
@@ -348,7 +386,8 @@
     "collection": "tan-quilted-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P15_jacket_cut-above-ordinary_img03.jpg"
   },
   {
     "file": "jackets/tan-quilted-biker/tan-quilted-biker_04.webp",
@@ -357,7 +396,8 @@
     "collection": "tan-quilted-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P15_jacket_cut-above-ordinary_img04.jpg"
   },
   {
     "file": "jackets/tan-quilted-biker/tan-quilted-biker_05.webp",
@@ -366,7 +406,8 @@
     "collection": "tan-quilted-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P17_jacket_consider-wardrobe-staple_img01.jpg"
   },
   {
     "file": "jackets/tan-quilted-biker/tan-quilted-biker_06.webp",
@@ -375,7 +416,8 @@
     "collection": "tan-quilted-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P17_jacket_consider-wardrobe-staple_img02.jpg"
   },
   {
     "file": "jackets/tan-quilted-biker/tan-quilted-biker_07.webp",
@@ -384,7 +426,8 @@
     "collection": "tan-quilted-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P17_jacket_consider-wardrobe-staple_img03.jpg"
   },
   {
     "file": "jackets/tan-quilted-biker/tan-quilted-biker_08.webp",
@@ -393,7 +436,8 @@
     "collection": "tan-quilted-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P17_jacket_consider-wardrobe-staple_img04.jpg"
   },
   {
     "file": "jackets/trucker-fur-collar/trucker-fur-collar_01.webp",
@@ -402,7 +446,8 @@
     "collection": "trucker-fur-collar",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P18_jacket_leather-with-denim-state-mind_img01.jpg"
   },
   {
     "file": "jackets/trucker-fur-collar/trucker-fur-collar_02.webp",
@@ -411,7 +456,8 @@
     "collection": "trucker-fur-collar",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P18_jacket_leather-with-denim-state-mind_img02.jpg"
   },
   {
     "file": "jackets/trucker-fur-collar/trucker-fur-collar_03.webp",
@@ -420,7 +466,8 @@
     "collection": "trucker-fur-collar",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P18_jacket_leather-with-denim-state-mind_img03.jpg"
   },
   {
     "file": "jackets/trucker-fur-collar/trucker-fur-collar_04.webp",
@@ -429,7 +476,8 @@
     "collection": "trucker-fur-collar",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P19_jacket_take-fur-collar-or-off-your_img01.jpg"
   },
   {
     "file": "jackets/trucker-fur-collar/trucker-fur-collar_05.webp",
@@ -438,7 +486,8 @@
     "collection": "trucker-fur-collar",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P19_jacket_take-fur-collar-or-off-your_img02.jpg"
   },
   {
     "file": "jackets/trucker-fur-collar/trucker-fur-collar_06.webp",
@@ -447,7 +496,8 @@
     "collection": "trucker-fur-collar",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P20_jacket_leather-take-classic_img01.jpg"
   },
   {
     "file": "jackets/trucker-fur-collar/trucker-fur-collar_07.webp",
@@ -456,7 +506,8 @@
     "collection": "trucker-fur-collar",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P20_jacket_leather-take-classic_img02.jpg"
   },
   {
     "file": "jackets/trucker-fur-collar/trucker-fur-collar_08.webp",
@@ -465,7 +516,8 @@
     "collection": "trucker-fur-collar",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P20_jacket_leather-take-classic_img03.jpg"
   },
   {
     "file": "jackets/trucker-fur-collar/trucker-fur-collar_09.webp",
@@ -474,7 +526,8 @@
     "collection": "trucker-fur-collar",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P20_jacket_leather-take-classic_img04.jpg"
   },
   {
     "file": "jackets/noir-biker/noir-biker_01.webp",
@@ -483,7 +536,8 @@
     "collection": "noir-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P21_jacket_effortlessly-put-together_img01.jpg"
   },
   {
     "file": "jackets/noir-biker/noir-biker_02.webp",
@@ -492,7 +546,8 @@
     "collection": "noir-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P21_jacket_effortlessly-put-together_img02.jpg"
   },
   {
     "file": "jackets/noir-biker/noir-biker_03.webp",
@@ -501,7 +556,8 @@
     "collection": "noir-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P21_jacket_effortlessly-put-together_img03.jpg"
   },
   {
     "file": "jackets/noir-biker/noir-biker_04.webp",
@@ -510,7 +566,8 @@
     "collection": "noir-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P22_jacket_details-make-jacket-dinstinctly-yours_img01.jpg"
   },
   {
     "file": "jackets/noir-biker/noir-biker_05.webp",
@@ -519,7 +576,8 @@
     "collection": "noir-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P22_jacket_details-make-jacket-dinstinctly-yours_img02.jpg"
   },
   {
     "file": "jackets/noir-biker/noir-biker_06.webp",
@@ -528,7 +586,8 @@
     "collection": "noir-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P23_jacket_business-front-party-back_img01.jpg"
   },
   {
     "file": "jackets/noir-biker/noir-biker_07.webp",
@@ -537,7 +596,8 @@
     "collection": "noir-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P23_jacket_business-front-party-back_img02.jpg"
   },
   {
     "file": "jackets/noir-biker/noir-biker_08.webp",
@@ -546,7 +606,8 @@
     "collection": "noir-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P23_jacket_business-front-party-back_img03.jpg"
   },
   {
     "file": "jackets/noir-biker/noir-biker_09.webp",
@@ -555,7 +616,8 @@
     "collection": "noir-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P23_jacket_business-front-party-back_img04.jpg"
   },
   {
     "file": "jackets/noir-biker/noir-biker_10.webp",
@@ -564,7 +626,8 @@
     "collection": "noir-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P23_jacket_business-front-party-back_img05.jpg"
   },
   {
     "file": "jackets/oxblood-biker/oxblood-biker_01.webp",
@@ -573,7 +636,8 @@
     "collection": "oxblood-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P24_jacket_nothing-ordinary-about-one_img01.jpg"
   },
   {
     "file": "jackets/oxblood-biker/oxblood-biker_02.webp",
@@ -582,7 +646,8 @@
     "collection": "oxblood-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P24_jacket_nothing-ordinary-about-one_img02.jpg"
   },
   {
     "file": "jackets/oxblood-biker/oxblood-biker_03.webp",
@@ -591,7 +656,8 @@
     "collection": "oxblood-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P24_jacket_nothing-ordinary-about-one_img03.jpg"
   },
   {
     "file": "jackets/oxblood-biker/oxblood-biker_04.webp",
@@ -600,7 +666,8 @@
     "collection": "oxblood-biker",
     "width": 1441,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P25_jacket_shade-season_img01.jpg"
   },
   {
     "file": "jackets/oxblood-biker/oxblood-biker_05.webp",
@@ -609,7 +676,8 @@
     "collection": "oxblood-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P26_jacket_understated-never-unnoticed_img01.jpg"
   },
   {
     "file": "jackets/oxblood-biker/oxblood-biker_06.webp",
@@ -618,7 +686,8 @@
     "collection": "oxblood-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P26_jacket_understated-never-unnoticed_img02.jpg"
   },
   {
     "file": "jackets/oxblood-biker/oxblood-biker_07.webp",
@@ -627,7 +696,8 @@
     "collection": "oxblood-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P26_jacket_understated-never-unnoticed_img03.jpg"
   },
   {
     "file": "jackets/oxblood-biker/oxblood-biker_08.webp",
@@ -636,6 +706,7 @@
     "collection": "oxblood-biker",
     "width": 1440,
     "height": 1800,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "original": "P26_jacket_understated-never-unnoticed_img04.jpg"
   }
 ]
