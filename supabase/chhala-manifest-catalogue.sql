@@ -88,7 +88,7 @@ insert into public.product_images(product_id,image_url,position) values
 ('jacket-noir-biker','jackets/noir-biker_07.webp',6),
 ('jacket-noir-biker','jackets/noir-biker_08.webp',7),
 ('jacket-noir-biker','jackets/noir-biker_09.webp',8),
-('jacket-noir-biker','jackets/noir-biker/noir-biker_010.webp',9),
+('jacket-noir-biker','jackets/noir-biker_10.webp',9),
 ('jacket-oxblood-biker','jackets/oxblood-biker_01.webp',0),
 ('jacket-oxblood-biker','jackets/oxblood-biker_02.webp',1),
 ('jacket-oxblood-biker','jackets/oxblood-biker_03.webp',2),
