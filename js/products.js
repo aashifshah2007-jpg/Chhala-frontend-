@@ -12,7 +12,7 @@ export function getImageUrl(file) {
 const records = [
   ['h1','Money Comes Back Hoodie','Outerwear',18999,'#e6e2da',['h1a.jpg','h1b.jpg'],'A statement hoodie from the CHHALA collection.'],
   ['h2','Stoli Navy Hoodie','Outerwear',17999,'#1a2530',['h2a.jpg','h2b.jpg'],'A refined navy hoodie with an understated silhouette.'],
-  ['h3','Good Luck Burgundy Hoodie','Outerwear',17999,'#4a1c24,['h3a.jpg','h3b.jpg','h3c.jpg'],'A burgundy graphic hoodie from the CHHALA collection.'],
+  ['h3','Good Luck Burgundy Hoodie','Outerwear',17999,'#4a1c24',['h3a.jpg','h3b.jpg','h3c.jpg'],'A burgundy graphic hoodie from the CHHALA collection.'],
   ['h4','Botanical Art Hoodie','Outerwear',18999,'#e6e2da',['h4a.jpg','h4b.jpg','h4c.jpg'],'An art-led hoodie featuring botanical artwork.'],
   ['c1','Premium Collar Sweatshirt','Outerwear',14999,'#dfe5e8',['c1.jpg','c2.jpg','c3.jpg','c4.jpg','c5.jpg','c6.jpg'],'A premium sweatshirt with a contrasting collar.'],
   ['s1','Baggy Sweatpants','Bottoms',12999,'#d9dfe4',['s1.jpg'],'Relaxed-fit sweatpants from the CHHALA collection.'],
