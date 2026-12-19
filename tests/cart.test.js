@@ -25,7 +25,7 @@ test('quantity is capped at MAX_QTY and cart persists', () => {
   const a = createCart({ catalog: pricedProducts, storage });
   a.add('jacket-bomber', 'M', 99);
   assert.equal(a.count(), MAX_QTY);
-  assert.equal(createCart({ catalog: products, storage }).count(), MAX_QTY);
+  assert.equal(createCart({ catalog: pricedProducts, storage }).count(), MAX_QTY);
 });
 
 test('setQty below 1 removes the line', () => {
