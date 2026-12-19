@@ -83,3 +83,15 @@ dialog[open]{animation:chhala-dialog-in .38s cubic-bezier(.2,.8,.2,1) both}
 .skip:focus{left:12px;top:12px;z-index:100;background:#fff;padding:12px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}.site-footer__in{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){#site-header{min-height:66px;padding-inline:18px}.brand{font-size:14px}.site-nav{gap:12px}.site-nav a{font-size:8px;letter-spacing:.08em}.cart-btn{padding-left:4px;font-size:8px}.hero{min-height:78svh;padding:55px 24px 66px;background-position:58% center}#hero-title{font-size:clamp(52px,15vw,78px)}.toolbar{align-items:stretch}.chips{width:100%;margin:0}.toolbar input,.toolbar select{flex:1;max-width:none;min-width:0}.grid{gap:30px 10px}.card__name{font-size:19px;margin-top:12px}.card__price{font-size:9px}.site-footer__in{grid-template-columns:1fr}.panel{padding:20px}}
+
+/* Shared header treatment for secondary storefront pages. */
+.site-header,.header{position:sticky;top:0;z-index:30;min-height:76px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:24px;background:rgba(251,250,247,.94);border-bottom:1px solid rgba(74,44,27,.10);backdrop-filter:blur(16px)}
+.header__nav{display:flex;align-items:center;gap:clamp(18px,3vw,44px);margin-left:auto}
+.header__nav a{font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.hero h1{max-width:900px;margin:0;font-family:var(--chhala-serif);font-size:clamp(54px,8vw,104px);font-weight:400;line-height:.95}
+.hero>p:not(.eyebrow){max-width:520px;font-size:13px;line-height:1.8}
+.lookbook-gallery{width:100%;max-width:1400px;margin:3rem auto 2rem;text-align:left;color:var(--chhala-espresso)}
+.lookbook-story h2{color:var(--chhala-brown)}
+.lookbook-grid img{transition:transform .8s var(--ease-lux)}
+.lookbook-grid figure:hover img{transform:scale(1.02)}
+@media(max-width:560px){.site-header,.header{min-height:66px;padding-inline:18px}.header__nav{gap:12px}.header__nav a{font-size:8px;letter-spacing:.08em}}
