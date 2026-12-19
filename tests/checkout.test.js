@@ -16,7 +16,7 @@ test('valid fields produce no errors; bad ones are flagged', () => {
 });
 
 test('buildOrder sends ids/sizes/qty only (never prices) in the shape the backend validates', () => {
-  const o = buildOrder({ clientRef: 'r', fields: good, items: [{ id: 'h1', size: 'M', qty: 2, product: { price: 1 }, lineTotal: 2 }], screenshotBase64: null });
+  const o = buildOrder({ clientRef: 'r', fields: good, items: [{ id: 'bag-amore', size: 'M', qty: 2, product: { price: 1 }, lineTotal: 2 }], screenshotBase64: null });
   assert.deepEqual(o.items, [{ id: 'h1', size: 'M', qty: 2 }]);
   assert.equal(o.phone, '9812345678');
   assert.equal(o.paymentMethod, 'cod');
