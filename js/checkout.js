@@ -329,6 +329,8 @@ export function mountCheckout(dialog, { cart, config, money, submit }) {
 
         <p class="muted">${esc(config.delivery?.note ?? '')}</p>
 
+        ${config.whatsappNumber ? `<p class="muted">Questions before ordering? <a href="https://wa.me/${esc(String(config.whatsappNumber).replace(/\\D/g, ''))}" target="_blank" rel="noopener">Enquire on WhatsApp</a>.</p>` : ''}
+
         <p class="error" id="form-error" role="alert"></p>
 
         <button class="btn btn--block" type="submit">
