@@ -40,7 +40,7 @@ $('products').addEventListener('click',async e=>{
  const b=e.target.closest('[data-save-product]');if(!b)return;
  const id=b.dataset.saveProduct;
  const priceField=document.querySelector('[data-price="'+CSS.escape(id)+'"]');
- const stockField=document.querySelector('[data-product-stock="'+CSS.escape(id)+'"]);
+ const stockField=document.querySelector('[data-product-stock="'+CSS.escape(id)+'"]');
  if(!priceField.value.trim()||!stockField.value.trim()){note('Enter both price and stock quantity.');return;}
  const price=Number(priceField.value);
  const stockQty=Number(stockField.value);
