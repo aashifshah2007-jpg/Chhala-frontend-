@@ -1,0 +1,641 @@
+[
+  {
+    "file": "bags/toscana-valley/toscana-valley_01.webp",
+    "thumb": "thumbs/bags-toscana-valley_01.webp",
+    "category": "bags",
+    "collection": "toscana-valley",
+    "width": 720,
+    "height": 1280,
+    "orientation": "portrait"
+  },
+  {
+    "file": "bags/toscana-valley/toscana-valley_02.webp",
+    "thumb": "thumbs/bags-toscana-valley_02.webp",
+    "category": "bags",
+    "collection": "toscana-valley",
+    "width": 720,
+    "height": 1280,
+    "orientation": "portrait"
+  },
+  {
+    "file": "bags/amore/amore_01.webp",
+    "thumb": "thumbs/bags-amore_01.webp",
+    "category": "bags",
+    "collection": "amore",
+    "width": 720,
+    "height": 1280,
+    "orientation": "portrait"
+  },
+  {
+    "file": "bags/amore/amore_02.webp",
+    "thumb": "thumbs/bags-amore_02.webp",
+    "category": "bags",
+    "collection": "amore",
+    "width": 720,
+    "height": 1280,
+    "orientation": "portrait"
+  },
+  {
+    "file": "bags/amore/amore_03.webp",
+    "thumb": "thumbs/bags-amore_03.webp",
+    "category": "bags",
+    "collection": "amore",
+    "width": 1024,
+    "height": 1365,
+    "orientation": "portrait"
+  },
+  {
+    "file": "bags/amore/amore_04.webp",
+    "thumb": "thumbs/bags-amore_04.webp",
+    "category": "bags",
+    "collection": "amore",
+    "width": 1086,
+    "height": 1448,
+    "orientation": "portrait"
+  },
+  {
+    "file": "bags/quiet-beauty/quiet-beauty_01.webp",
+    "thumb": "thumbs/bags-quiet-beauty_01.webp",
+    "category": "bags",
+    "collection": "quiet-beauty",
+    "width": 640,
+    "height": 1136,
+    "orientation": "portrait"
+  },
+  {
+    "file": "bags/tan-leather-tote/tan-leather-tote_01.webp",
+    "thumb": "thumbs/bags-tan-leather-tote_01.webp",
+    "category": "bags",
+    "collection": "tan-leather-tote",
+    "width": 1443,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "gloves/second-skin/second-skin_01.webp",
+    "thumb": "thumbs/gloves-second-skin_01.webp",
+    "category": "gloves",
+    "collection": "second-skin",
+    "width": 1086,
+    "height": 1448,
+    "orientation": "portrait"
+  },
+  {
+    "file": "gloves/second-skin/second-skin_02.webp",
+    "thumb": "thumbs/gloves-second-skin_02.webp",
+    "category": "gloves",
+    "collection": "second-skin",
+    "width": 1086,
+    "height": 1448,
+    "orientation": "portrait"
+  },
+  {
+    "file": "gloves/second-skin/second-skin_03.webp",
+    "thumb": "thumbs/gloves-second-skin_03.webp",
+    "category": "gloves",
+    "collection": "second-skin",
+    "width": 1086,
+    "height": 1448,
+    "orientation": "portrait"
+  },
+  {
+    "file": "gloves/second-skin/second-skin_04.webp",
+    "thumb": "thumbs/gloves-second-skin_04.webp",
+    "category": "gloves",
+    "collection": "second-skin",
+    "width": 1086,
+    "height": 1448,
+    "orientation": "portrait"
+  },
+  {
+    "file": "gloves/second-skin/second-skin_05.webp",
+    "thumb": "thumbs/gloves-second-skin_05.webp",
+    "category": "gloves",
+    "collection": "second-skin",
+    "width": 1086,
+    "height": 1448,
+    "orientation": "portrait"
+  },
+  {
+    "file": "gloves/second-skin/second-skin_06.webp",
+    "thumb": "thumbs/gloves-second-skin_06.webp",
+    "category": "gloves",
+    "collection": "second-skin",
+    "width": 1051,
+    "height": 1402,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/bomber/bomber_01.webp",
+    "thumb": "thumbs/jackets-bomber_01.webp",
+    "category": "jackets",
+    "collection": "bomber",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/bomber/bomber_02.webp",
+    "thumb": "thumbs/jackets-bomber_02.webp",
+    "category": "jackets",
+    "collection": "bomber",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/bomber/bomber_03.webp",
+    "thumb": "thumbs/jackets-bomber_03.webp",
+    "category": "jackets",
+    "collection": "bomber",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/bomber/bomber_04.webp",
+    "thumb": "thumbs/jackets-bomber_04.webp",
+    "category": "jackets",
+    "collection": "bomber",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/bomber/bomber_05.webp",
+    "thumb": "thumbs/jackets-bomber_05.webp",
+    "category": "jackets",
+    "collection": "bomber",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/bomber/bomber_06.webp",
+    "thumb": "thumbs/jackets-bomber_06.webp",
+    "category": "jackets",
+    "collection": "bomber",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/bomber/bomber_07.webp",
+    "thumb": "thumbs/jackets-bomber_07.webp",
+    "category": "jackets",
+    "collection": "bomber",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/bomber/bomber_08.webp",
+    "thumb": "thumbs/jackets-bomber_08.webp",
+    "category": "jackets",
+    "collection": "bomber",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/tan-quilted-biker/tan-quilted-biker_01.webp",
+    "thumb": "thumbs/jackets-tan-quilted-biker_01.webp",
+    "category": "jackets",
+    "collection": "tan-quilted-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/tan-quilted-biker/tan-quilted-biker_02.webp",
+    "thumb": "thumbs/jackets-tan-quilted-biker_02.webp",
+    "category": "jackets",
+    "collection": "tan-quilted-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/tan-quilted-biker/tan-quilted-biker_03.webp",
+    "thumb": "thumbs/jackets-tan-quilted-biker_03.webp",
+    "category": "jackets",
+    "collection": "tan-quilted-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/tan-quilted-biker/tan-quilted-biker_04.webp",
+    "thumb": "thumbs/jackets-tan-quilted-biker_04.webp",
+    "category": "jackets",
+    "collection": "tan-quilted-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/tan-quilted-biker/tan-quilted-biker_05.webp",
+    "thumb": "thumbs/jackets-tan-quilted-biker_05.webp",
+    "category": "jackets",
+    "collection": "tan-quilted-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/tan-quilted-biker/tan-quilted-biker_06.webp",
+    "thumb": "thumbs/jackets-tan-quilted-biker_06.webp",
+    "category": "jackets",
+    "collection": "tan-quilted-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/tan-quilted-biker/tan-quilted-biker_07.webp",
+    "thumb": "thumbs/jackets-tan-quilted-biker_07.webp",
+    "category": "jackets",
+    "collection": "tan-quilted-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/tan-quilted-biker/tan-quilted-biker_08.webp",
+    "thumb": "thumbs/jackets-tan-quilted-biker_08.webp",
+    "category": "jackets",
+    "collection": "tan-quilted-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/trucker-fur-collar/trucker-fur-collar_01.webp",
+    "thumb": "thumbs/jackets-trucker-fur-collar_01.webp",
+    "category": "jackets",
+    "collection": "trucker-fur-collar",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/trucker-fur-collar/trucker-fur-collar_02.webp",
+    "thumb": "thumbs/jackets-trucker-fur-collar_02.webp",
+    "category": "jackets",
+    "collection": "trucker-fur-collar",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/trucker-fur-collar/trucker-fur-collar_03.webp",
+    "thumb": "thumbs/jackets-trucker-fur-collar_03.webp",
+    "category": "jackets",
+    "collection": "trucker-fur-collar",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/trucker-fur-collar/trucker-fur-collar_04.webp",
+    "thumb": "thumbs/jackets-trucker-fur-collar_04.webp",
+    "category": "jackets",
+    "collection": "trucker-fur-collar",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/trucker-fur-collar/trucker-fur-collar_05.webp",
+    "thumb": "thumbs/jackets-trucker-fur-collar_05.webp",
+    "category": "jackets",
+    "collection": "trucker-fur-collar",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/trucker-fur-collar/trucker-fur-collar_06.webp",
+    "thumb": "thumbs/jackets-trucker-fur-collar_06.webp",
+    "category": "jackets",
+    "collection": "trucker-fur-collar",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/trucker-fur-collar/trucker-fur-collar_07.webp",
+    "thumb": "thumbs/jackets-trucker-fur-collar_07.webp",
+    "category": "jackets",
+    "collection": "trucker-fur-collar",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/trucker-fur-collar/trucker-fur-collar_08.webp",
+    "thumb": "thumbs/jackets-trucker-fur-collar_08.webp",
+    "category": "jackets",
+    "collection": "trucker-fur-collar",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/trucker-fur-collar/trucker-fur-collar_09.webp",
+    "thumb": "thumbs/jackets-trucker-fur-collar_09.webp",
+    "category": "jackets",
+    "collection": "trucker-fur-collar",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/noir-biker/noir-biker_01.webp",
+    "thumb": "thumbs/jackets-noir-biker_01.webp",
+    "category": "jackets",
+    "collection": "noir-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/noir-biker/noir-biker_02.webp",
+    "thumb": "thumbs/jackets-noir-biker_02.webp",
+    "category": "jackets",
+    "collection": "noir-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/noir-biker/noir-biker_03.webp",
+    "thumb": "thumbs/jackets-noir-biker_03.webp",
+    "category": "jackets",
+    "collection": "noir-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/noir-biker/noir-biker_04.webp",
+    "thumb": "thumbs/jackets-noir-biker_04.webp",
+    "category": "jackets",
+    "collection": "noir-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/noir-biker/noir-biker_05.webp",
+    "thumb": "thumbs/jackets-noir-biker_05.webp",
+    "category": "jackets",
+    "collection": "noir-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/noir-biker/noir-biker_06.webp",
+    "thumb": "thumbs/jackets-noir-biker_06.webp",
+    "category": "jackets",
+    "collection": "noir-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/noir-biker/noir-biker_07.webp",
+    "thumb": "thumbs/jackets-noir-biker_07.webp",
+    "category": "jackets",
+    "collection": "noir-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/noir-biker/noir-biker_08.webp",
+    "thumb": "thumbs/jackets-noir-biker_08.webp",
+    "category": "jackets",
+    "collection": "noir-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/noir-biker/noir-biker_09.webp",
+    "thumb": "thumbs/jackets-noir-biker_09.webp",
+    "category": "jackets",
+    "collection": "noir-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/noir-biker/noir-biker_10.webp",
+    "thumb": "thumbs/jackets-noir-biker_10.webp",
+    "category": "jackets",
+    "collection": "noir-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/oxblood-biker/oxblood-biker_01.webp",
+    "thumb": "thumbs/jackets-oxblood-biker_01.webp",
+    "category": "jackets",
+    "collection": "oxblood-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/oxblood-biker/oxblood-biker_02.webp",
+    "thumb": "thumbs/jackets-oxblood-biker_02.webp",
+    "category": "jackets",
+    "collection": "oxblood-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/oxblood-biker/oxblood-biker_03.webp",
+    "thumb": "thumbs/jackets-oxblood-biker_03.webp",
+    "category": "jackets",
+    "collection": "oxblood-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/oxblood-biker/oxblood-biker_04.webp",
+    "thumb": "thumbs/jackets-oxblood-biker_04.webp",
+    "category": "jackets",
+    "collection": "oxblood-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/oxblood-biker/oxblood-biker_05.webp",
+    "thumb": "thumbs/jackets-oxblood-biker_05.webp",
+    "category": "jackets",
+    "collection": "oxblood-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/oxblood-biker/oxblood-biker_06.webp",
+    "thumb": "thumbs/jackets-oxblood-biker_06.webp",
+    "category": "jackets",
+    "collection": "oxblood-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/oxblood-biker/oxblood-biker_07.webp",
+    "thumb": "thumbs/jackets-oxblood-biker_07.webp",
+    "category": "jackets",
+    "collection": "oxblood-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "jackets/oxblood-biker/oxblood-biker_08.webp",
+    "thumb": "thumbs/jackets-oxblood-biker_08.webp",
+    "category": "jackets",
+    "collection": "oxblood-biker",
+    "width": 1440,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "lookbook/noir-street/noir-street_01.webp",
+    "thumb": "thumbs/lookbook-noir-street_01.webp",
+    "category": "lookbook",
+    "collection": "noir-street",
+    "width": 1407,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "lookbook/noir-street/noir-street_02.webp",
+    "thumb": "thumbs/lookbook-noir-street_02.webp",
+    "category": "lookbook",
+    "collection": "noir-street",
+    "width": 1407,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "lookbook/noir-street/noir-street_03.webp",
+    "thumb": "thumbs/lookbook-noir-street_03.webp",
+    "category": "lookbook",
+    "collection": "noir-street",
+    "width": 1407,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "lookbook/noir-street/noir-street_04.webp",
+    "thumb": "thumbs/lookbook-noir-street_04.webp",
+    "category": "lookbook",
+    "collection": "noir-street",
+    "width": 1407,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "lookbook/noir-street/noir-street_05.webp",
+    "thumb": "thumbs/lookbook-noir-street_05.webp",
+    "category": "lookbook",
+    "collection": "noir-street",
+    "width": 1407,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "lookbook/noir-street/noir-street_06.webp",
+    "thumb": "thumbs/lookbook-noir-street_06.webp",
+    "category": "lookbook",
+    "collection": "noir-street",
+    "width": 640,
+    "height": 1136,
+    "orientation": "portrait"
+  },
+  {
+    "file": "lookbook/cafe-hours/cafe-hours_01.webp",
+    "thumb": "thumbs/lookbook-cafe-hours_01.webp",
+    "category": "lookbook",
+    "collection": "cafe-hours",
+    "width": 1350,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "lookbook/cafe-hours/cafe-hours_02.webp",
+    "thumb": "thumbs/lookbook-cafe-hours_02.webp",
+    "category": "lookbook",
+    "collection": "cafe-hours",
+    "width": 1350,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "lookbook/cafe-hours/cafe-hours_03.webp",
+    "thumb": "thumbs/lookbook-cafe-hours_03.webp",
+    "category": "lookbook",
+    "collection": "cafe-hours",
+    "width": 1350,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "lookbook/cafe-hours/cafe-hours_04.webp",
+    "thumb": "thumbs/lookbook-cafe-hours_04.webp",
+    "category": "lookbook",
+    "collection": "cafe-hours",
+    "width": 1350,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "lookbook/stair-light/stair-light_01.webp",
+    "thumb": "thumbs/lookbook-stair-light_01.webp",
+    "category": "lookbook",
+    "collection": "stair-light",
+    "width": 1350,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "lookbook/stair-light/stair-light_02.webp",
+    "thumb": "thumbs/lookbook-stair-light_02.webp",
+    "category": "lookbook",
+    "collection": "stair-light",
+    "width": 1350,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "lookbook/stair-light/stair-light_03.webp",
+    "thumb": "thumbs/lookbook-stair-light_03.webp",
+    "category": "lookbook",
+    "collection": "stair-light",
+    "width": 1351,
+    "height": 1800,
+    "orientation": "portrait"
+  },
+  {
+    "file": "lookbook/stair-light/stair-light_04.webp",
+    "thumb": "thumbs/lookbook-stair-light_04.webp",
+    "category": "lookbook",
+    "collection": "stair-light",
+    "width": 1351,
+    "height": 1800,
+    "orientation": "portrait"
+  }
+]
