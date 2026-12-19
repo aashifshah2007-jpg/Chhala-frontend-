@@ -1,7 +1,7 @@
-// Public browser config only. Never put the Supabase service_role key here.
+// Browser-safe configuration only. The service-role key must never be placed here.
 export const ADMIN_CONFIG = Object.freeze({
-  supabaseUrl: 'PASTE_CHHALA_SUPABASE_PROJECT_URL',
-  supabaseAnonKey: 'PASTE_CHHALA_SUPABASE_ANON_KEY',
-  apiUrl: 'PASTE_CHHALA_BACKEND_RENDER_URL',
-  storefrontUrl: 'PASTE_CHHALA_STOREFRONT_URL'
+  supabaseUrl: 'https://ucwcmdzqzslmftgbqovj.supabase.co',
+  supabaseAnonKey: 'sb_publishable_IyNPYKjWNyfDd7zUd7aFGg_So82ZZ8e',
+  apiUrl: 'https://chhala-backend-3.onrender.com',
+  storefrontUrl: 'https://chhala.netlify.app'
 });
