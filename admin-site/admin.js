@@ -1,5 +1,5 @@
 import { ADMIN_CONFIG } from './config.js';
-const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=n=>'NPR '+Number(n||0).toLocaleString('en-NP',{maximumFractionDigits:0});
+const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=n=>n===null||n===undefined?'Not set':'NPR '+Number(n||0).toLocaleString('en-NP',{maximumFractionDigits:0});
 const ready=ADMIN_CONFIG.supabaseUrl&&!ADMIN_CONFIG.supabaseUrl.startsWith('PASTE_')&&ADMIN_CONFIG.supabaseAnonKey&&!ADMIN_CONFIG.supabaseAnonKey.startsWith('PASTE_')&&ADMIN_CONFIG.apiUrl&&!ADMIN_CONFIG.apiUrl.startsWith('PASTE_');
 const sb=ready?window.supabase.createClient(ADMIN_CONFIG.supabaseUrl,ADMIN_CONFIG.supabaseAnonKey):null;let orders=[],products=[],active='overview';
 async function token(){const {data}=await sb.auth.getSession();return data.session?.access_token}
