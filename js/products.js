@@ -9,8 +9,8 @@ export const ARCHIVE_MEDIA = Object.freeze({
 
 export function getImageUrl(file) {
   if (!file) return '';
-  const path = String(file).replace(/^\\/+/, '');
-  const base = String(config.supabaseUrl || '').replace(/\\/+$/, '');
+  const path = String(file).replace(/^\/+/, '');
+const base = String(config.supabaseUrl || '').replace(/\/+$/, '');
   if (!base) return path;
   return `${base}/storage/v1/object/public/product-images/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
