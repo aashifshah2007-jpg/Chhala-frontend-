@@ -10,6 +10,6 @@ export const config = Object.freeze({
   ],
   features: { search: true, sort: true },
   orders: { endpoint: 'PASTE_CHHALA_BACKEND_RENDER_URL', mock: false },
-  supabaseUrl: 'PASTE_CHHALA_SUPABASE_PROJECT_URL',
+  supabaseUrl: '',
   admin: { supabaseUrl: 'PASTE_CHHALA_SUPABASE_PROJECT_URL', supabaseAnonKey: 'PASTE_CHHALA_SUPABASE_ANON_KEY' },
 });
