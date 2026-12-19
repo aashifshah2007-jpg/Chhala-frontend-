@@ -4,7 +4,7 @@ import { createCart, MAX_QTY } from '../js/cart.js';
 import { products } from '../js/products.js';
 
 const mem = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
-const pricedProducts = products.map(p => p.id === 'bag-amore' ? { ...p, price: 12500 } : p);
+const pricedProducts = products.map(p => ({ ...p, price: p.id === 'bag-amore' ? 12500 : 15000 }));
 
 test('add, merge, subtotal', () => {
   const cart = createCart({ catalog: pricedProducts, storage: mem() });
@@ -15,21 +15,21 @@ test('add, merge, subtotal', () => {
 });
 
 test('rejects unknown product or size', () => {
-  const cart = createCart({ catalog: products, storage: mem() });
+  const cart = createCart({ catalog: pricedProducts, storage: mem() });
   assert.equal(cart.add('nope', 'M', 1), false);
   assert.equal(cart.add('bag-amore', 'XXL', 1), false);
 });
 
 test('quantity is capped at MAX_QTY and cart persists', () => {
   const storage = mem();
-  const a = createCart({ catalog: products, storage });
+  const a = createCart({ catalog: pricedProducts, storage });
   a.add('jacket-bomber', 'M', 99);
   assert.equal(a.count(), MAX_QTY);
   assert.equal(createCart({ catalog: products, storage }).count(), MAX_QTY);
 });
 
 test('setQty below 1 removes the line', () => {
-  const cart = createCart({ catalog: products, storage: mem() });
+  const cart = createCart({ catalog: pricedProducts, storage: mem() });
   cart.add('jacket-bomber', 'M', 1); cart.setQty('jacket-bomber', 'M', 0);
   assert.equal(cart.count(), 0);
 });
