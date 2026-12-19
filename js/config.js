@@ -9,7 +9,7 @@ export const config = Object.freeze({
     { id: 'bank', label: 'Bank transfer', instructions: 'Scan the store QR, pay, then upload your screenshot or PDF.' },
   ],
   features: { search: true, sort: true },
-  orders: { endpoint: 'PASTE_CHHALA_BACKEND_RENDER_URL', mock: false },
+  orders: { endpoint: 'https://chhala-backend-3.onrender.com', mock: false },
   supabaseUrl: '',
-  admin: { supabaseUrl: 'PASTE_CHHALA_SUPABASE_PROJECT_URL', supabaseAnonKey: 'PASTE_CHHALA_SUPABASE_ANON_KEY' },
+  admin: { supabaseUrl: 'https://ucwcmdzqzslmftgbqovj.supabase.co', supabaseAnonKey: 'sb_publishable_IyNPYKjWNyfDd7zUd7aFGg_So82ZZ8e' },
 });
