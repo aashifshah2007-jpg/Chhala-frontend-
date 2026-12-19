@@ -1,0 +1,996 @@
+[
+ {
+  "file": "bags/toscana-valley/toscana-valley_01.webp",
+  "thumb": "thumbs/bags-toscana-valley_01.webp",
+  "category": "bags",
+  "collection": "toscana-valley",
+  "width": 720,
+  "height": 1280,
+  "orientation": "portrait",
+  "original": "P01_bag_from-valley-toscana-with-love_cover.jpg",
+  "source_resolution": [
+   720,
+   1280
+  ]
+ },
+ {
+  "file": "bags/toscana-valley/toscana-valley_02.webp",
+  "thumb": "thumbs/bags-toscana-valley_02.webp",
+  "category": "bags",
+  "collection": "toscana-valley",
+  "width": 720,
+  "height": 1280,
+  "orientation": "portrait",
+  "original": "P02_bag_meet-amore_cover.jpg",
+  "source_resolution": [
+   720,
+   1280
+  ]
+ },
+ {
+  "file": "bags/amore/amore_01.webp",
+  "thumb": "thumbs/bags-amore_01.webp",
+  "category": "bags",
+  "collection": "amore",
+  "width": 720,
+  "height": 1280,
+  "orientation": "portrait",
+  "original": "P03_bag_amore-more-ways-than-one_cover.jpg",
+  "source_resolution": [
+   720,
+   1280
+  ]
+ },
+ {
+  "file": "bags/amore/amore_02.webp",
+  "thumb": "thumbs/bags-amore_02.webp",
+  "category": "bags",
+  "collection": "amore",
+  "width": 720,
+  "height": 1280,
+  "orientation": "portrait",
+  "original": "P04_bag_your-whats-my-bag-inspiration_cover.jpg",
+  "source_resolution": [
+   720,
+   1280
+  ]
+ },
+ {
+  "file": "bags/quiet-beauty/quiet-beauty_01.webp",
+  "thumb": "thumbs/bags-quiet-beauty_01.webp",
+  "category": "bags",
+  "collection": "quiet-beauty",
+  "width": 640,
+  "height": 1136,
+  "orientation": "portrait",
+  "original": "P05_bag_quiet-beauty-ordinary-day-ft-thuli_cover.jpg",
+  "source_resolution": [
+   640,
+   1136
+  ]
+ },
+ {
+  "file": "bags/amore/amore_03.webp",
+  "thumb": "thumbs/bags-amore_03.webp",
+  "category": "bags",
+  "collection": "amore",
+  "width": 1024,
+  "height": 1365,
+  "orientation": "portrait",
+  "original": "P06_bag_consider-very-pretty-dilemma_img01.jpg",
+  "source_resolution": [
+   1024,
+   1365
+  ]
+ },
+ {
+  "file": "bags/amore/amore_04.webp",
+  "thumb": "thumbs/bags-amore_04.webp",
+  "category": "bags",
+  "collection": "amore",
+  "width": 1086,
+  "height": 1448,
+  "orientation": "portrait",
+  "original": "P06_bag_consider-very-pretty-dilemma_img03.jpg",
+  "source_resolution": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "file": "lookbook/noir-street/noir-street_01.webp",
+  "thumb": "thumbs/lookbook-noir-street_01.webp",
+  "category": "lookbook",
+  "collection": "noir-street",
+  "width": 1407,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P07_collab_how-you-do-leather_img01.jpg",
+  "source_resolution": [
+   3202,
+   4096
+  ]
+ },
+ {
+  "file": "lookbook/noir-street/noir-street_02.webp",
+  "thumb": "thumbs/lookbook-noir-street_02.webp",
+  "category": "lookbook",
+  "collection": "noir-street",
+  "width": 1407,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P07_collab_how-you-do-leather_img02.jpg",
+  "source_resolution": [
+   2837,
+   3629
+  ]
+ },
+ {
+  "file": "lookbook/noir-street/noir-street_03.webp",
+  "thumb": "thumbs/lookbook-noir-street_03.webp",
+  "category": "lookbook",
+  "collection": "noir-street",
+  "width": 1407,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P07_collab_how-you-do-leather_img03.jpg",
+  "source_resolution": [
+   3202,
+   4096
+  ]
+ },
+ {
+  "file": "lookbook/noir-street/noir-street_04.webp",
+  "thumb": "thumbs/lookbook-noir-street_04.webp",
+  "category": "lookbook",
+  "collection": "noir-street",
+  "width": 1407,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P07_collab_how-you-do-leather_img04.jpg",
+  "source_resolution": [
+   2910,
+   3722
+  ]
+ },
+ {
+  "file": "lookbook/noir-street/noir-street_05.webp",
+  "thumb": "thumbs/lookbook-noir-street_05.webp",
+  "category": "lookbook",
+  "collection": "noir-street",
+  "width": 1407,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P07_collab_how-you-do-leather_img05.jpg",
+  "source_resolution": [
+   2083,
+   2665
+  ]
+ },
+ {
+  "file": "gloves/second-skin/second-skin_01.webp",
+  "thumb": "thumbs/gloves-second-skin_01.webp",
+  "category": "gloves",
+  "collection": "second-skin",
+  "width": 1086,
+  "height": 1448,
+  "orientation": "portrait",
+  "original": "P08_gloves_new-skin-your-hands_img01.jpg",
+  "source_resolution": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "file": "gloves/second-skin/second-skin_02.webp",
+  "thumb": "thumbs/gloves-second-skin_02.webp",
+  "category": "gloves",
+  "collection": "second-skin",
+  "width": 1086,
+  "height": 1448,
+  "orientation": "portrait",
+  "original": "P08_gloves_new-skin-your-hands_img02.jpg",
+  "source_resolution": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "file": "gloves/second-skin/second-skin_03.webp",
+  "thumb": "thumbs/gloves-second-skin_03.webp",
+  "category": "gloves",
+  "collection": "second-skin",
+  "width": 1086,
+  "height": 1448,
+  "orientation": "portrait",
+  "original": "P08_gloves_new-skin-your-hands_img03.jpg",
+  "source_resolution": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "file": "gloves/second-skin/second-skin_04.webp",
+  "thumb": "thumbs/gloves-second-skin_04.webp",
+  "category": "gloves",
+  "collection": "second-skin",
+  "width": 1086,
+  "height": 1448,
+  "orientation": "portrait",
+  "original": "P08_gloves_new-skin-your-hands_img04.jpg",
+  "source_resolution": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "file": "gloves/second-skin/second-skin_05.webp",
+  "thumb": "thumbs/gloves-second-skin_05.webp",
+  "category": "gloves",
+  "collection": "second-skin",
+  "width": 1086,
+  "height": 1448,
+  "orientation": "portrait",
+  "original": "P08_gloves_new-skin-your-hands_img05.jpg",
+  "source_resolution": [
+   1086,
+   1448
+  ]
+ },
+ {
+  "file": "gloves/second-skin/second-skin_06.webp",
+  "thumb": "thumbs/gloves-second-skin_06.webp",
+  "category": "gloves",
+  "collection": "second-skin",
+  "width": 1051,
+  "height": 1402,
+  "orientation": "portrait",
+  "original": "P08_gloves_new-skin-your-hands_img06.jpg",
+  "source_resolution": [
+   1051,
+   1402
+  ]
+ },
+ {
+  "file": "lookbook/noir-street/noir-street_06.webp",
+  "thumb": "thumbs/lookbook-noir-street_06.webp",
+  "category": "lookbook",
+  "collection": "noir-street",
+  "width": 640,
+  "height": 1136,
+  "orientation": "portrait",
+  "original": "P09_collab_hunchau-ta_cover.jpg",
+  "source_resolution": [
+   640,
+   1136
+  ]
+ },
+ {
+  "file": "lookbook/cafe-hours/cafe-hours_01.webp",
+  "thumb": "thumbs/lookbook-cafe-hours_01.webp",
+  "category": "lookbook",
+  "collection": "cafe-hours",
+  "width": 1350,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P10_other_finding-little-peace-between-pages_img01.jpg",
+  "source_resolution": [
+   3024,
+   4032
+  ]
+ },
+ {
+  "file": "lookbook/cafe-hours/cafe-hours_02.webp",
+  "thumb": "thumbs/lookbook-cafe-hours_02.webp",
+  "category": "lookbook",
+  "collection": "cafe-hours",
+  "width": 1350,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P10_other_finding-little-peace-between-pages_img02.jpg",
+  "source_resolution": [
+   3024,
+   4032
+  ]
+ },
+ {
+  "file": "lookbook/cafe-hours/cafe-hours_03.webp",
+  "thumb": "thumbs/lookbook-cafe-hours_03.webp",
+  "category": "lookbook",
+  "collection": "cafe-hours",
+  "width": 1350,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P10_other_finding-little-peace-between-pages_img03.jpg",
+  "source_resolution": [
+   3024,
+   4032
+  ]
+ },
+ {
+  "file": "lookbook/cafe-hours/cafe-hours_04.webp",
+  "thumb": "thumbs/lookbook-cafe-hours_04.webp",
+  "category": "lookbook",
+  "collection": "cafe-hours",
+  "width": 1350,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P10_other_finding-little-peace-between-pages_img04.jpg",
+  "source_resolution": [
+   3024,
+   4032
+  ]
+ },
+ {
+  "file": "lookbook/stair-light/stair-light_01.webp",
+  "thumb": "thumbs/lookbook-stair-light_01.webp",
+  "category": "lookbook",
+  "collection": "stair-light",
+  "width": 1350,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P11_collab_challenge-was-hot-chocolate-but-make_img01.jpg",
+  "source_resolution": [
+   3024,
+   4032
+  ]
+ },
+ {
+  "file": "lookbook/stair-light/stair-light_02.webp",
+  "thumb": "thumbs/lookbook-stair-light_02.webp",
+  "category": "lookbook",
+  "collection": "stair-light",
+  "width": 1350,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P11_collab_challenge-was-hot-chocolate-but-make_img02.jpg",
+  "source_resolution": [
+   3024,
+   4032
+  ]
+ },
+ {
+  "file": "lookbook/stair-light/stair-light_03.webp",
+  "thumb": "thumbs/lookbook-stair-light_03.webp",
+  "category": "lookbook",
+  "collection": "stair-light",
+  "width": 1351,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P11_collab_challenge-was-hot-chocolate-but-make_img03.jpg",
+  "source_resolution": [
+   2954,
+   3937
+  ]
+ },
+ {
+  "file": "lookbook/stair-light/stair-light_04.webp",
+  "thumb": "thumbs/lookbook-stair-light_04.webp",
+  "category": "lookbook",
+  "collection": "stair-light",
+  "width": 1351,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P11_collab_challenge-was-hot-chocolate-but-make_img04.jpg",
+  "source_resolution": [
+   2936,
+   3913
+  ]
+ },
+ {
+  "file": "jackets/bomber/bomber_01.webp",
+  "thumb": "thumbs/jackets-bomber_01.webp",
+  "category": "jackets",
+  "collection": "bomber",
+  "width": 1438,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P12_jacket_classic-bomber-silhouette-just-elevated_img01.jpg",
+  "source_resolution": [
+   3273,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/bomber/bomber_02.webp",
+  "thumb": "thumbs/jackets-bomber_02.webp",
+  "category": "jackets",
+  "collection": "bomber",
+  "width": 1439,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P12_jacket_classic-bomber-silhouette-just-elevated_img02.jpg",
+  "source_resolution": [
+   3273,
+   4095
+  ]
+ },
+ {
+  "file": "jackets/bomber/bomber_03.webp",
+  "thumb": "thumbs/jackets-bomber_03.webp",
+  "category": "jackets",
+  "collection": "bomber",
+  "width": 1439,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P12_jacket_classic-bomber-silhouette-just-elevated_img03.jpg",
+  "source_resolution": [
+   3223,
+   4032
+  ]
+ },
+ {
+  "file": "jackets/bomber/bomber_04.webp",
+  "thumb": "thumbs/jackets-bomber_04.webp",
+  "category": "jackets",
+  "collection": "bomber",
+  "width": 1443,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P13_jacket_leather-leather_img01.jpg",
+  "source_resolution": [
+   3232,
+   4032
+  ]
+ },
+ {
+  "file": "jackets/bomber/bomber_05.webp",
+  "thumb": "thumbs/jackets-bomber_05.webp",
+  "category": "jackets",
+  "collection": "bomber",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P14_jacket_all-leather-down-ribs_img01.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/bomber/bomber_06.webp",
+  "thumb": "thumbs/jackets-bomber_06.webp",
+  "category": "jackets",
+  "collection": "bomber",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P14_jacket_all-leather-down-ribs_img02.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/bomber/bomber_07.webp",
+  "thumb": "thumbs/jackets-bomber_07.webp",
+  "category": "jackets",
+  "collection": "bomber",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P14_jacket_all-leather-down-ribs_img03.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/bomber/bomber_08.webp",
+  "thumb": "thumbs/jackets-bomber_08.webp",
+  "category": "jackets",
+  "collection": "bomber",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P14_jacket_all-leather-down-ribs_img04.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/tan-quilted-biker/tan-quilted-biker_01.webp",
+  "thumb": "thumbs/jackets-tan-quilted-biker_01.webp",
+  "category": "jackets",
+  "collection": "tan-quilted-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P15_jacket_cut-above-ordinary_img01.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/tan-quilted-biker/tan-quilted-biker_02.webp",
+  "thumb": "thumbs/jackets-tan-quilted-biker_02.webp",
+  "category": "jackets",
+  "collection": "tan-quilted-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P15_jacket_cut-above-ordinary_img02.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/tan-quilted-biker/tan-quilted-biker_03.webp",
+  "thumb": "thumbs/jackets-tan-quilted-biker_03.webp",
+  "category": "jackets",
+  "collection": "tan-quilted-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P15_jacket_cut-above-ordinary_img03.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/tan-quilted-biker/tan-quilted-biker_04.webp",
+  "thumb": "thumbs/jackets-tan-quilted-biker_04.webp",
+  "category": "jackets",
+  "collection": "tan-quilted-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P15_jacket_cut-above-ordinary_img04.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "bags/tan-leather-tote/tan-leather-tote_01.webp",
+  "thumb": "thumbs/bags-tan-leather-tote_01.webp",
+  "category": "bags",
+  "collection": "tan-leather-tote",
+  "width": 1443,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P16_bag_well-worth-hang_img01.jpg",
+  "source_resolution": [
+   3232,
+   4032
+  ]
+ },
+ {
+  "file": "jackets/tan-quilted-biker/tan-quilted-biker_05.webp",
+  "thumb": "thumbs/jackets-tan-quilted-biker_05.webp",
+  "category": "jackets",
+  "collection": "tan-quilted-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P17_jacket_consider-wardrobe-staple_img01.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/tan-quilted-biker/tan-quilted-biker_06.webp",
+  "thumb": "thumbs/jackets-tan-quilted-biker_06.webp",
+  "category": "jackets",
+  "collection": "tan-quilted-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P17_jacket_consider-wardrobe-staple_img02.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/tan-quilted-biker/tan-quilted-biker_07.webp",
+  "thumb": "thumbs/jackets-tan-quilted-biker_07.webp",
+  "category": "jackets",
+  "collection": "tan-quilted-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P17_jacket_consider-wardrobe-staple_img03.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/tan-quilted-biker/tan-quilted-biker_08.webp",
+  "thumb": "thumbs/jackets-tan-quilted-biker_08.webp",
+  "category": "jackets",
+  "collection": "tan-quilted-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P17_jacket_consider-wardrobe-staple_img04.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/trucker-fur-collar/trucker-fur-collar_01.webp",
+  "thumb": "thumbs/jackets-trucker-fur-collar_01.webp",
+  "category": "jackets",
+  "collection": "trucker-fur-collar",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P18_jacket_leather-with-denim-state-mind_img01.jpg",
+  "source_resolution": [
+   3226,
+   4032
+  ]
+ },
+ {
+  "file": "jackets/trucker-fur-collar/trucker-fur-collar_02.webp",
+  "thumb": "thumbs/jackets-trucker-fur-collar_02.webp",
+  "category": "jackets",
+  "collection": "trucker-fur-collar",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P18_jacket_leather-with-denim-state-mind_img02.jpg",
+  "source_resolution": [
+   3276,
+   4095
+  ]
+ },
+ {
+  "file": "jackets/trucker-fur-collar/trucker-fur-collar_03.webp",
+  "thumb": "thumbs/jackets-trucker-fur-collar_03.webp",
+  "category": "jackets",
+  "collection": "trucker-fur-collar",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P18_jacket_leather-with-denim-state-mind_img03.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/trucker-fur-collar/trucker-fur-collar_04.webp",
+  "thumb": "thumbs/jackets-trucker-fur-collar_04.webp",
+  "category": "jackets",
+  "collection": "trucker-fur-collar",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P19_jacket_take-fur-collar-or-off-your_img01.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/trucker-fur-collar/trucker-fur-collar_05.webp",
+  "thumb": "thumbs/jackets-trucker-fur-collar_05.webp",
+  "category": "jackets",
+  "collection": "trucker-fur-collar",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P19_jacket_take-fur-collar-or-off-your_img02.jpg",
+  "source_resolution": [
+   3276,
+   4095
+  ]
+ },
+ {
+  "file": "jackets/trucker-fur-collar/trucker-fur-collar_06.webp",
+  "thumb": "thumbs/jackets-trucker-fur-collar_06.webp",
+  "category": "jackets",
+  "collection": "trucker-fur-collar",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P20_jacket_leather-take-classic_img01.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/trucker-fur-collar/trucker-fur-collar_07.webp",
+  "thumb": "thumbs/jackets-trucker-fur-collar_07.webp",
+  "category": "jackets",
+  "collection": "trucker-fur-collar",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P20_jacket_leather-take-classic_img02.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/trucker-fur-collar/trucker-fur-collar_08.webp",
+  "thumb": "thumbs/jackets-trucker-fur-collar_08.webp",
+  "category": "jackets",
+  "collection": "trucker-fur-collar",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P20_jacket_leather-take-classic_img03.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/trucker-fur-collar/trucker-fur-collar_09.webp",
+  "thumb": "thumbs/jackets-trucker-fur-collar_09.webp",
+  "category": "jackets",
+  "collection": "trucker-fur-collar",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P20_jacket_leather-take-classic_img04.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/noir-biker/noir-biker_01.webp",
+  "thumb": "thumbs/jackets-noir-biker_01.webp",
+  "category": "jackets",
+  "collection": "noir-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P21_jacket_effortlessly-put-together_img01.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/noir-biker/noir-biker_02.webp",
+  "thumb": "thumbs/jackets-noir-biker_02.webp",
+  "category": "jackets",
+  "collection": "noir-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P21_jacket_effortlessly-put-together_img02.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/noir-biker/noir-biker_03.webp",
+  "thumb": "thumbs/jackets-noir-biker_03.webp",
+  "category": "jackets",
+  "collection": "noir-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P21_jacket_effortlessly-put-together_img03.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/noir-biker/noir-biker_04.webp",
+  "thumb": "thumbs/jackets-noir-biker_04.webp",
+  "category": "jackets",
+  "collection": "noir-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P22_jacket_details-make-jacket-dinstinctly-yours_img01.jpg",
+  "source_resolution": [
+   3226,
+   4032
+  ]
+ },
+ {
+  "file": "jackets/noir-biker/noir-biker_05.webp",
+  "thumb": "thumbs/jackets-noir-biker_05.webp",
+  "category": "jackets",
+  "collection": "noir-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P22_jacket_details-make-jacket-dinstinctly-yours_img02.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/noir-biker/noir-biker_06.webp",
+  "thumb": "thumbs/jackets-noir-biker_06.webp",
+  "category": "jackets",
+  "collection": "noir-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P23_jacket_business-front-party-back_img01.jpg",
+  "source_resolution": [
+   3226,
+   4032
+  ]
+ },
+ {
+  "file": "jackets/noir-biker/noir-biker_07.webp",
+  "thumb": "thumbs/jackets-noir-biker_07.webp",
+  "category": "jackets",
+  "collection": "noir-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P23_jacket_business-front-party-back_img02.jpg",
+  "source_resolution": [
+   3226,
+   4032
+  ]
+ },
+ {
+  "file": "jackets/noir-biker/noir-biker_08.webp",
+  "thumb": "thumbs/jackets-noir-biker_08.webp",
+  "category": "jackets",
+  "collection": "noir-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P23_jacket_business-front-party-back_img03.jpg",
+  "source_resolution": [
+   3226,
+   4032
+  ]
+ },
+ {
+  "file": "jackets/noir-biker/noir-biker_09.webp",
+  "thumb": "thumbs/jackets-noir-biker_09.webp",
+  "category": "jackets",
+  "collection": "noir-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P23_jacket_business-front-party-back_img04.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/noir-biker/noir-biker_10.webp",
+  "thumb": "thumbs/jackets-noir-biker_10.webp",
+  "category": "jackets",
+  "collection": "noir-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P23_jacket_business-front-party-back_img05.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/oxblood-biker/oxblood-biker_01.webp",
+  "thumb": "thumbs/jackets-oxblood-biker_01.webp",
+  "category": "jackets",
+  "collection": "oxblood-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P24_jacket_nothing-ordinary-about-one_img01.jpg",
+  "source_resolution": [
+   3276,
+   4095
+  ]
+ },
+ {
+  "file": "jackets/oxblood-biker/oxblood-biker_02.webp",
+  "thumb": "thumbs/jackets-oxblood-biker_02.webp",
+  "category": "jackets",
+  "collection": "oxblood-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P24_jacket_nothing-ordinary-about-one_img02.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/oxblood-biker/oxblood-biker_03.webp",
+  "thumb": "thumbs/jackets-oxblood-biker_03.webp",
+  "category": "jackets",
+  "collection": "oxblood-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P24_jacket_nothing-ordinary-about-one_img03.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/oxblood-biker/oxblood-biker_04.webp",
+  "thumb": "thumbs/jackets-oxblood-biker_04.webp",
+  "category": "jackets",
+  "collection": "oxblood-biker",
+  "width": 1441,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P25_jacket_shade-season_img01.jpg",
+  "source_resolution": [
+   3280,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/oxblood-biker/oxblood-biker_05.webp",
+  "thumb": "thumbs/jackets-oxblood-biker_05.webp",
+  "category": "jackets",
+  "collection": "oxblood-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P26_jacket_understated-never-unnoticed_img01.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/oxblood-biker/oxblood-biker_06.webp",
+  "thumb": "thumbs/jackets-oxblood-biker_06.webp",
+  "category": "jackets",
+  "collection": "oxblood-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P26_jacket_understated-never-unnoticed_img02.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/oxblood-biker/oxblood-biker_07.webp",
+  "thumb": "thumbs/jackets-oxblood-biker_07.webp",
+  "category": "jackets",
+  "collection": "oxblood-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P26_jacket_understated-never-unnoticed_img03.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ },
+ {
+  "file": "jackets/oxblood-biker/oxblood-biker_08.webp",
+  "thumb": "thumbs/jackets-oxblood-biker_08.webp",
+  "category": "jackets",
+  "collection": "oxblood-biker",
+  "width": 1440,
+  "height": 1800,
+  "orientation": "portrait",
+  "original": "P26_jacket_understated-never-unnoticed_img04.jpg",
+  "source_resolution": [
+   3276,
+   4096
+  ]
+ }
+]
