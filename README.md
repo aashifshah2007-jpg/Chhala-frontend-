@@ -1,4 +1,4 @@
-# BASEIC Clothing: storefront starter
+# CHHALA storefront
 
 Plain HTML, CSS and native JavaScript modules. No framework, no build step. Built to be copied per client.
 
@@ -17,3 +17,7 @@ Drag the folder to Netlify or connect the repo. No build command; publish direct
 Sample products, sample prices and a placeholder image. Empty contact details. No order endpoint, so checkout reports that ordering is not switched on. Bank-transfer instructions are generic. No payment is processed, and a transfer screenshot is never treated as proof of payment.
 
 See `docs/` for architecture, client setup and backend integration.
+
+
+## CHHALA catalogue
+The active catalogue and Supabase Storage media manifest are documented in `CHHALA-MANIFEST-SETUP.md`. The manifest JSON is `data/chhala-media-manifest.json`. Follow that guide before connecting production credentials or enabling checkout.
