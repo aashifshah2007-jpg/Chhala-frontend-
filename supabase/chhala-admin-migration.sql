@@ -54,4 +54,25 @@ insert into storage.buckets(id,name,public)
 values('product-images','product-images',true)
 on conflict(id) do update set public=true;
 
+
+-- Seed the exact catalogue used by js/products.js. IDs are the checkout IDs.
+insert into public.products (id, name, category, price, description, active) values
+  ('h1','Form Hoodie','Outerwear',2499,'A relaxed hoodie with a graphic-led finish.',true),
+  ('h2','Navy Studio Hoodie','Outerwear',2499,'A deep navy layer with an easy silhouette.',true),
+  ('h3','Burgundy Graphic Hoodie','Outerwear',2499,'A rich burgundy hoodie with expressive artwork.',true),
+  ('h4','Botanical Hoodie','Outerwear',2499,'An artful floral print on a soft, versatile base.',true),
+  ('c1','Collar Sweatshirt','Outerwear',1899,'A smart-casual sweatshirt with a contrasting collar.',true),
+  ('s1','Relaxed Sweatpants','Bottoms',1599,'Relaxed terry-cotton bottoms for everyday wear.',true),
+  ('t1','Move On Tee','Tops',950,'An oversized tee with a typographic back print.',true),
+  ('t2','Matcha Tee','Tops',950,'A soft cotton tee with a handwritten graphic.',true),
+  ('t3','Bad Choices Tee','Tops',950,'A washed-look tee with an expressive statement.',true)
+on conflict (id) do update set
+  name=excluded.name,
+  category=excluded.category,
+  price=excluded.price,
+  description=excluded.description;
+-- Images are intentionally not fabricated here. Upload the real CHHALA
+-- product photos to the product-images bucket and add their object paths to
+-- public.product_images.image_url for the matching product_id.
+
 -- Keep existing policies intact; inspect Supabase Policies after migration.
