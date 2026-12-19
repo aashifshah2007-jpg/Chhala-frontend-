@@ -39,8 +39,11 @@ async function updateOrder(el){const f=el.dataset.field;await api('/api/admin/or
 $('products').addEventListener('click',async e=>{
  const b=e.target.closest('[data-save-product]');if(!b)return;
  const id=b.dataset.saveProduct;
- const price=Number(document.querySelector('[data-price="'+CSS.escape(id)+'"]').value);
- const stockQty=Number(document.querySelector('[data-product-stock="'+CSS.escape(id)+'"]').value);
+ const priceField=document.querySelector('[data-price="'+CSS.escape(id)+'"]');
+ const stockField=document.querySelector('[data-product-stock="'+CSS.escape(id)+'"]);
+ if(!priceField.value.trim()||!stockField.value.trim()){note('Enter both price and stock quantity.');return;}
+ const price=Number(priceField.value);
+ const stockQty=Number(stockField.value);
  const description=document.querySelector('[data-description="'+CSS.escape(id)+'"]').value;
  const reason=document.querySelector('[data-product-reason="'+CSS.escape(id)+'"]').value.trim()||'Product editor update';
  b.disabled=true;b.textContent='Saving…';
