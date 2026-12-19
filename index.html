@@ -1,82 +1,11 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BASEIC Clothing | Premium Streetwear Nepal</title>
-<meta name="description" content="Everyday minimal, comfortable fits. Premium streetwear designed in Kathmandu. Cash on delivery available.">
-
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="CHHALA — contemporary essentials."><title>CHHALA</title>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
-<!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<!-- Main CSS -->
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<a class="skip" href="#catalog">Skip to products</a>
-<p class="announce" id="announce"></p>
-
-<!-- Header injected by JS -->
-<header class="site-header" id="site-header"></header>
-
-<main>
-  <!-- 1. HERO SECTION -->
-  <section class="hero">
-    <h1 id="hero-title"></h1>
-    <p id="hero-sub"></p>
-    <a class="btn" href="#catalog">Shop the range</a>
-  </section>
-
-  <!-- 2. CATALOG SECTION -->
-  <section id="catalog" aria-labelledby="catalog-title">
-    <h2 id="catalog-title">All clothing</h2>
-    <div class="toolbar">
-      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
-      <input type="search" id="q" placeholder="Search clothing" aria-label="Search clothing">
-      <select id="sort" aria-label="Sort by">
-        <option value="featured">Featured</option>
-        <option value="low">Price: low to high</option>
-        <option value="high">Price: high to low</option>
-      </select>
-    </div>
-    <p id="count" class="muted" aria-live="polite"></p>
-    <ul class="grid" id="grid"></ul>
-  </section>
-
-  <!-- 3. ABOUT SECTION -->
-  <section id="about" style="max-width: 72rem; margin: 4rem auto; padding: 0 1rem; text-align: center;">
-    <h2 style="font-family: var(--font-display); font-size: 2.5rem; margin-bottom: 1rem;">Our Story</h2>
-    <p style="color: var(--muted); max-width: 600px; margin: 0 auto; line-height: 1.8;">
-      BASEIC Clothing is a Kathmandu-based streetwear brand. We believe in everyday minimal, comfortable fits. 
-      Our pieces are designed to be worn on repeat, blending premium fabrics with subtle, intentional design.
-    </p>
-  </section>
-
-  <!-- 4. CONTACT SECTION -->
-  <section id="contact" style="background: var(--surface); padding: 4rem 1rem; text-align: center;">
-    <h2 style="font-family: var(--font-display); font-size: 2.5rem; margin-bottom: 1rem;">Get in Touch</h2>
-    <p style="color: var(--muted); margin-bottom: 2rem;">Have a question about sizing or delivery? We're here to help.</p>
-    <div>
-      <a id="contact-whatsapp" href="#" class="btn" style="margin: 0.5rem;" hidden>WhatsApp Us</a>
-      <a id="contact-email" href="#" class="btn btn--ghost" style="margin: 0.5rem;" hidden>Email Us</a>
-    </div>
-  </section>
-</main>
-
-<!-- Footer injected by JS -->
-<footer class="site-footer" id="site-footer"></footer>
-
-<!-- Dialogues for Cart and Product -->
-<dialog id="product-dialog" aria-label="Product details"></dialog>
-<dialog id="cart-dialog" class="drawer" aria-label="Your bag"></dialog>
-<dialog id="checkout-dialog" aria-label="Checkout"></dialog>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-<!-- Connect the modular JS app -->
-<script type="module" src="js/app.js"></script>
-</body>
-</html>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/motion.css"></head>
+<body><a class="skip" href="#catalog">Skip to products</a><p class="announce" id="announce"></p><header class="site-header" id="site-header"></header>
+<main><section class="hero"><p class="eyebrow">CHHALA / NEW COLLECTION</p><h1 id="hero-title"></h1><p id="hero-sub"></p><a class="btn" href="#catalog">Explore collection</a></section>
+<section id="catalog" aria-labelledby="catalog-title"><h2 id="catalog-title">The collection</h2><div class="toolbar"><div class="chips" id="chips" role="group" aria-label="Filter by category"></div><input type="search" id="q" placeholder="Search pieces" aria-label="Search pieces"><select id="sort" aria-label="Sort by"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div><p id="count" class="muted" aria-live="polite"></p><ul class="grid" id="grid"></ul></section>
+<section id="about" style="max-width:72rem;margin:4rem auto;padding:0 1rem;text-align:center"><h2>Designed for everyday</h2><p class="muted">A considered collection of contemporary essentials, balancing expressive details with wearable forms.</p></section>
+<section id="contact" style="background:var(--surface);padding:4rem 1rem;text-align:center"><h2>Get in touch</h2><p class="muted">Questions about a piece, sizing or delivery? Contact the studio.</p><a id="contact-whatsapp" href="#" class="btn" hidden>WhatsApp</a> <a id="contact-email" href="#" class="btn btn--ghost" hidden>Email</a></section></main>
+<footer class="site-footer" id="site-footer"></footer><dialog id="product-dialog" aria-label="Product details"></dialog><dialog id="cart-dialog" class="drawer" aria-label="Your bag"></dialog><dialog id="checkout-dialog" aria-label="Checkout"></dialog><div id="toast" class="toast" role="status" aria-live="polite"></div><script type="module" src="js/app.js"></script></body></html>
