@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { createCart, MAX_QTY } from '../js/cart.js';
 import { products } from '../js/products.js';
 
-const mem = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };\nconst pricedProducts = products.map(p => p.id === 'bag-amore' ? { ...p, price: 12500 } : p);
+const mem = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
+const pricedProducts = products.map(p => p.id === 'bag-amore' ? { ...p, price: 12500 } : p);
 
 test('add, merge, subtotal', () => {
   const cart = createCart({ catalog: pricedProducts, storage: mem() });
