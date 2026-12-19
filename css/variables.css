@@ -1,230 +1,35 @@
-:root {
-  --chhala-espresso: #2B1A12;
-  --chhala-brown: #4A2C1B;
-  --chhala-cognac: #8B5A3C;
-  --chhala-tan: #C9A883;
-  --chhala-ivory: #FAF7F2;
-  --chhala-linen: #F1EBE2;
-  --chhala-white: #FFFFFF;
-  --chhala-line: #E6DCCF;
+:root{
+  /* Existing CHHALA brand colours — retained */
+  --chhala-espresso:#2B1A12;
+  --chhala-brown:#4A2C1B;
+  --chhala-cognac:#8B5A3C;
+  --chhala-tan:#C9A883;
+  --chhala-ivory:#FAF7F2;
+  --chhala-linen:#F1EBE2;
+  --chhala-white:#FFFFFF;
+  --chhala-line:#E6DCCF;
 
-  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  --font-sans: "Jost", "Futura", "Helvetica Neue", Arial, sans-serif;
-  --track-wide: 0.32em;
+  /* Supporting luxury neutrals */
+  --chhala-paper:#FBFAF7;
+  --chhala-porcelain:#FFFEFA;
+  --chhala-sand:#E7DBCE;
+  --chhala-taupe:#A58F7C;
+  --chhala-cocoa:#76533E;
+  --chhala-oxblood:#542F35;
+  --chhala-ink:#211B17;
 
-  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
-  --dur-fast: 0.4s;
-  --dur-base: 0.9s;
-  --dur-slow: 1.4s;
-
-  --gutter: clamp(20px, 4vw, 64px);
-  --maxw: 1680px;
-  --header-h: 76px;
+  --font-display:"Cormorant Garamond","Playfair Display",Georgia,serif;
+  --font-sans:"Inter","Jost","Helvetica Neue",Arial,sans-serif;
+  --track-wide:.32em;
+  --ease-lux:cubic-bezier(.22,1,.36,1);
+  --ease-inout:cubic-bezier(.76,0,.24,1);
+  --dur-fast:.35s;
+  --dur-base:.8s;
+  --dur-slow:1.2s;
+  --gutter:clamp(20px,4vw,64px);
+  --maxw:1680px;
+  --header-h:76px;
 }
-
-html {
-  background: var(--chhala-ivory);
-  color: var(--chhala-brown);
-  font-family: var(--font-sans);
-}
-
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0.01em;
-}
-
-.wordmark {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  letter-spacing: var(--track-wide);
-  text-transform: uppercase;
-}
-```[cite: 10, 11]
-
-### 2. `js/config.js`
-```javascript
-export const CONFIG = {
-  brandName: "CHHALA",
-  tagline: "Crafted in Quietude. Carried for a Lifetime.",
-  whatsappNumber: "", // Add real WhatsApp number in international format without +
-  storageBucket: "product-images",
-  supabaseUrl: "",
-  supabaseAnonKey: "",
-  mediaFallbackBg: "#F1EBE2",
-};
-```[cite: 7, 11]
-
-### 3. `js/products.js`
-```javascript
-import { CONFIG } from "./config.js";
-
-export const PRODUCTS = [  {    slug: "amore",    name: "The Amore Handbag",    category: "bags",    headline: "A love letter in supple form.",    colours: ["Espresso", "Tan", "Ivory"],
-    images: [
-      "assets/images/bags/amore/amore_02.webp",
-      "assets/images/bags/amore/amore_01.webp",
-      "assets/images/bags/amore/amore_03.webp",
-    ],
-    video: "assets/video/reel_amore-in-more-ways.mp4",
-    price: null,
-  },
-  {
-    slug: "toscana-valley",
-    name: "The Toscana Valley Bag",
-    category: "bags",
-    headline: "Sun-drenched warmth, timeless poise.",
-    colours: ["Cognac", "Tan"],
-    images: ["assets/images/bags/toscana-valley/toscana-valley_01.webp"],
-    video: null,
-    price: null,
-  },
-  {
-    slug: "emerald-croc-handbag",
-    name: "The Emerald Croc-Embossed Handbag",
-    category: "bags",
-    headline: "Command the room without uttering a word.",
-    colours: ["Emerald", "Espresso"],
-    images: [
-      "assets/images/product-shots/chhala_bag_green-croc-handbag_cafe.webp",
-      "assets/images/product-shots/chhala_bag_green-handbag_held.webp",
-    ],
-    video: null,
-    price: null,
-  },
-  {
-    slug: "tan-croc-briefcase",
-    name: "The Tan Croc-Embossed Briefcase",
-    category: "bags",
-    headline: "Elegance in motion.",
-    colours: ["Tan", "Espresso"],
-    images: [
-      "assets/images/product-shots/chhala_bag_tan-croc-briefcase_street.webp",
-      "assets/images/product-shots/chhala_bag_tan-leather-briefcase_steps-suede-jacket.webp",
-    ],
-    video: null,
-    price: null,
-  },
-  {
-    slug: "quiet-beauty",
-    name: "The Quiet Beauty Shoulder Bag",
-    category: "bags",
-    headline: "Because ordinary days deserve extraordinary beauty.",
-    colours: ["Linen", "Espresso"],
-    images: ["assets/images/bags/quiet-beauty/quiet-beauty_01.webp"],
-    video: null,
-    price: null,
-  },
-  {
-    slug: "dark-brown-bomber",
-    name: "The Dark Brown Leather Bomber",
-    category: "jackets",
-    headline: "An icon, reborn in shadow and warmth.",
-    colours: ["Dark Brown", "Espresso"],
-    images: [
-      "assets/images/product-shots/chhala_jacket_dark-brown-leather-bomber.webp",
-      "assets/images/jackets/bomber/bomber_01.webp",
-      "assets/images/jackets/bomber/bomber_02.webp",
-      "assets/images/jackets/bomber/bomber_04.webp",
-    ],
-    video: null,
-    price: null,
-  },
-  {
-    slug: "brown-suede-biker",
-    name: "The Brown Suede Biker Jacket",
-    category: "jackets",
-    headline: "Velvet softness meets untamed spirit.",
-    colours: ["Suede Brown", "Tan"],
-    images: [
-      "assets/images/product-shots/chhala_jacket_brown-suede-biker_with-briefcase.webp",
-    ],
-    video: null,
-    price: null,
-  },
-  {
-    slug: "leather-denim-state-of-mind",
-    name: "The Leather-and-Denim State of Mind Jacket",
-    category: "jackets",
-    headline: "Effortless rebellion, tailored to perfection.",
-    colours: ["Indigo / Leather"],
-    images: [
-      "assets/images/jackets/trucker-fur-collar/trucker-fur-collar_01.webp",
-      "assets/images/jackets/trucker-fur-collar/trucker-fur-collar_02.webp",
-      "assets/images/jackets/trucker-fur-collar/trucker-fur-collar_03.webp",
-    ],
-    video: null,
-    price: null,
-  },
-  {
-    slug: "second-skin-gloves",
-    name: "Second Skin Leather Gloves",
-    category: "gloves",
-    headline: "An intimate embrace for the coldest days.",
-    colours: ["Espresso", "Cognac", "Black"],
-    images: [
-      "assets/images/gloves/second-skin/second-skin_01.webp",
-      "assets/images/gloves/second-skin/second-skin_02.webp",
-      "assets/images/gloves/second-skin/second-skin_03.webp",
-    ],
-    video: null,
-    price: null,
-  },
-];
-
-export function getImageUrl(path) {
-  if (!path) return "";
-  if (path.startsWith("http") || path.startsWith("assets/")) return path;
-  if (!CONFIG.supabaseUrl) return `assets/images/${path.replace(/^\/+/, "")}`;
-  return `${CONFIG.supabaseUrl}/storage/v1/object/public/${CONFIG.storageBucket}/${path.replace(/^\/+/, "")}`;
-}
-
-export async function getProducts() {
-  return PRODUCTS;
-}
-
-export async function getProduct(slug) {
-  return PRODUCTS.find((item) => item.slug === slug) || null;
-}
-```[cite: 7, 8, 9]
-
-### 4. `admin-site/index.html` (Stealthed Standalone Shell)
-```html
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>CHHALA — Atelier Console</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root { --bg: #FAF7F2; --surface: #FFFFFF; --ink: #2B1A12; --brown: #4A2C1B; --line: #E6DCCF; --tan: #C9A883; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Jost", sans-serif; }
-    header { background: var(--ink); color: var(--bg); padding: 20px 32px; display: flex; justify-content: space-between; align-items: center; }
-    .wordmark { letter-spacing: .32em; text-transform: uppercase; }
-    main { max-width: 1120px; margin: 32px auto; padding: 0 24px; }
-    .panel { background: var(--surface); border: 1px solid var(--line); padding: 24px; margin-bottom: 24px; }
-    h1 { font-family: "Cormorant Garamond", serif; font-weight: 400; margin: 0 0 16px; color: var(--brown); }
-    button { background: var(--brown); color: #fff; border: 0; padding: 12px 20px; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
-  </style>
-</head>
-<body>
-  <header>
-    <span class="wordmark">CHHALA</span>
-    <span>Private Console</span>
-  </header>
-  <main>
-    <section class="panel" id="auth-panel">
-      <h1>Atelier Sign In</h1>
-      <p>Connect Supabase Auth in <code>js/auth.js</code> so only allowlisted admins can manage products, images, and reviews.</p>
-      <button type="button" id="login-btn">Authenticate</button>
-    </section>
-  </main>
-</body>
-</html>
-```[cite: 7, 11]
-
-### Quick Path Check Before You Commit
-Your zip archive uses `images/...` folders inside `Archive.zip`, while `products.json` expects `assets/images/...`—make sure the unpacked folder matches whichever path `getImageUrl()` resolves, and remember to leave old BASEIC cart/checkout files untouched in your first pass unless you explicitly archive them[cite: 9, 12].
+html{background:var(--chhala-paper);color:var(--chhala-espresso);font-family:var(--font-sans)}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:.01em}
+.wordmark,.brand{font-family:var(--font-sans);font-weight:500;letter-spacing:var(--track-wide);text-transform:uppercase}
