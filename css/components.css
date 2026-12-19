@@ -41,3 +41,6 @@ dialog::backdrop { background: rgb(15 26 36 / .55); }
 .muted { color: var(--muted); font: .9rem var(--font-ui); }
 .toast { position: fixed; left: 50%; bottom: var(--s4); translate: -50% 0; max-width: 90vw; background: var(--ink); color: var(--on-ink); padding: .75rem 1.25rem; font: .95rem var(--font-ui); opacity: 0; pointer-events: none; transition: opacity var(--ease); z-index: 10; }
 .toast.show { opacity: 1; }
+
+/* CHHALA product image gallery */
+.detail__gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.detail__gallery img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--chhala-linen)}@media(max-width:520px){.detail__gallery{grid-template-columns:1fr 1fr;gap:6px}}
