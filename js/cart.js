@@ -13,7 +13,7 @@ export function createCart({ catalog, storage = null }) {
   function clean(line) {
     const p = byId.get(line?.id);
     const qty = Math.floor(Number(line?.qty));
-    if (!p || !p.sizes.includes(line.size) || !(qty > 0)) return null;
+    if (!p || !Number.isFinite(Number(p.price)) || Number(p.price) <= 0 || !p.sizes.includes(line.size) || !(qty > 0)) return null;
     return { id: p.id, size: line.size, qty: Math.min(qty, MAX_QTY) };
   }
   function load() {
