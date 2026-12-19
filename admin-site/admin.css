@@ -5,3 +5,19 @@
 #page-reviews td:nth-child(4){min-width:240px;max-width:420px;white-space:normal;line-height:1.6}
 #page-reviews td:nth-child(4) strong{color:var(--brown)}
 #page-reviews button{margin:2px}
+
+/* Product catalogue editor */
+.product-editor{min-width:1080px}
+.product-editor th{white-space:nowrap}
+.product-editor td{vertical-align:top}
+.product-identity{display:flex;align-items:center;gap:10px;min-width:190px}
+.product-identity img{width:58px;height:68px;object-fit:cover;background:var(--linen);flex:none}
+.product-identity span{display:grid;gap:4px}
+.product-identity small{font-size:10px;color:var(--muted)}
+.product-editor input,.product-editor textarea{width:100%;min-width:100px;padding:9px;border:1px solid var(--line);background:#fffdfb;color:var(--ink);font:12px Jost,Arial,sans-serif}
+.product-editor .product-price{width:110px;min-width:90px}
+.product-editor .product-stock{width:95px;min-width:80px}
+.product-editor .product-description{min-width:240px;min-height:76px;resize:vertical;line-height:1.5}
+.product-editor .product-reason{min-width:160px}
+.product-editor button{min-width:105px;background:var(--brown);color:white;border-color:var(--brown);white-space:nowrap}
+.product-editor button:disabled{opacity:.55;cursor:wait}
