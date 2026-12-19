@@ -10,6 +10,6 @@ export const config = Object.freeze({
   ],
   features: { search: true, sort: true },
   orders: { endpoint: 'https://chhala-backend-3.onrender.com', mock: false },
-  supabaseUrl: '',
+  supabaseUrl: 'https://ucwcmdzqzslmftgbqovj.supabase.co',
   admin: { supabaseUrl: 'https://ucwcmdzqzslmftgbqovj.supabase.co', supabaseAnonKey: 'sb_publishable_IyNPYKjWNyfDd7zUd7aFGg_So82ZZ8e' },
 });
