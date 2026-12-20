@@ -48,9 +48,10 @@ export const buildOrder = ({
   paymentMethod: fields.payment,
   note: (fields.note ?? '').trim().slice(0, 300),
 
-  items: items.map(({ id, size, qty }) => ({
+  items: items.map(({ id, size, color, qty }) => ({
     id: String(id),
     size: size ? String(size) : '',
+    color: color ? String(color) : '',
     qty: Number(qty)
   })),
 
