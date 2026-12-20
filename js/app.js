@@ -19,12 +19,13 @@ function renderGrid(){const list=visibleProducts();$('#grid').innerHTML=list.map
 function renderChips(){const cats=['All',...new Set(products.map(p=>p.category))];$('#chips').innerHTML=cats.map(c=>`<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c===state.category}">${esc(c)}</button>`).join('');}
 function renderCart(){const d=$('#cart-dialog'),items=cart.items();const lines=items.map(l=>`<li><div><strong>${esc(l.product.name)}</strong><br><span class="muted">Size ${esc(l.size)}${l.color?' · Colour '+esc(l.color):''} · ${money(l.product.price)}</span></div><div class="qty"><button type="button" data-act="dec" data-id="${esc(l.id)}" data-size="${esc(l.size)}" data-color="${esc(l.color||'')}">−</button><span>${l.qty}</span><button type="button" data-act="inc" data-id="${esc(l.id)}" data-size="${esc(l.size)}" data-color="${esc(l.color||'')}">+</button></div><span>${money(l.lineTotal)}</span><button class="btn btn--ghost" type="button" data-act="rm" data-id="${esc(l.id)}" data-size="${esc(l.size)}" data-color="${esc(l.color||'')}">Remove</button></li>`).join('');
 d.innerHTML=`<div class="panel"><div class="panel__head"><h2>Your bag</h2><button class="btn btn--ghost" type="button" data-close>Close</button></div>${items.length?`<ul class="lines">${lines}</ul><p class="total"><span>Subtotal</span><strong>${money(cart.subtotal())}</strong></p><p class="muted">${esc(config.delivery.note)}</p><button class="btn btn--block" type="button" data-checkout>Checkout</button>`:'<p>Your bag is empty.</p>'}</div>`;if(lastFocus)(d.querySelector(lastFocus)??d.querySelector('[data-close]'))?.focus();}
-document.title=config.store.name;$('#announce').textContent=config.announcement;$('#hero-title').textContent=config.store.tagline;$('#hero-sub').textContent=config.store.intro;
+// Live storefront content is applied as soon as its settings request completes; do not paint stale defaults.
 const wa=$('#contact-whatsapp'),em=$('#contact-email'),digits=String(config.store.phone||'').replace(/\D/g,'');if(digits){wa.href=`https://wa.me/${digits}`;wa.hidden=false;}if(config.store.email){em.href=`mailto:${config.store.email}`;em.hidden=false;}
 if(!config.features.search)$('#q').hidden=true;if(!config.features.sort)$('#sort').hidden=true;
 const header=mountHeader($('#site-header'),{config,onCartClick:()=>{lastFocus=null;renderCart();$('#cart-dialog').showModal();}});
 mountFooter($('#site-footer'),{config});header.setCount(cart.count());
 function applyStorefront(settings){
+ const heroRoot=$('.hero');if(heroRoot)heroRoot.classList.remove('is-loading');
  const s=settings||{},store=s.store||{},hero=s.hero||{},editorial=s.editorial||{},contact=s.contact||{},delivery=s.delivery||{};
  Object.assign(config.store,store);
  if(delivery.note)config.delivery.note=delivery.note;
@@ -44,10 +45,16 @@ function applyStorefront(settings){
 }
 function publicMediaUrl(path){const base=String(config.supabaseUrl||'').replace(/\/+$/,'');return base+'/storage/v1/object/public/product-images/'+String(path||'').replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');}
 renderChips();renderGrid();
-Promise.all([loadPublicCatalogue(),loadPublicStorefront()]).then(([catalogue,storefront])=>{
+// Load the storefront independently from the product catalogue. The hero and brand copy
+// should not wait for product images, stock data, or catalogue rendering.
+loadPublicStorefront().then(storefront=>applyStorefront(storefront.settings)).catch(error=>{
+ const hero=$('.hero');if(hero){hero.classList.remove('is-loading');$('#hero-title').textContent='Store temporarily unavailable';$('#hero-sub').textContent='Please refresh in a moment.';}
+ console.error('Live storefront settings failed:',error);
+});
+loadPublicCatalogue().then(catalogue=>{
  const liveProducts=(catalogue||[]).map(remote=>({id:String(remote.id),name:String(remote.name||''),category:String(remote.category||'Other'),price:remote.price===null||remote.price===undefined?null:Number(remote.price),compareAt:null,tone:'#d9d2c5',images:(remote.images||[]).map(image=>typeof image==='string'?image:image.url).filter(Boolean),videos:Array.isArray(remote.videos)?remote.videos:[],sizes:Array.isArray(remote.sizes)?remote.sizes:[],colors:Array.isArray(remote.colors)?remote.colors:[],description:String(remote.description||''),stockQty:Number(remote.stock_qty)}));
- products.splice(0,products.length,...liveProducts);cart.syncCatalog(products);catalogReady=true;renderChips();renderGrid();applyStorefront(storefront.settings);
-}).catch(error=>{catalogReady=false;cart.syncCatalog([]);$('#grid').innerHTML='<li class="catalog-error">The live catalogue is temporarily unavailable. Please refresh in a moment.</li>';$('#count').textContent='Could not connect to the store database.';console.error('Supabase storefront load failed:',error);});
+ products.splice(0,products.length,...liveProducts);cart.syncCatalog(products);catalogReady=true;renderChips();renderGrid();
+}).catch(error=>{catalogReady=false;cart.syncCatalog([]);$('#grid').innerHTML='<li class="catalog-error">The live catalogue is temporarily unavailable. Please refresh in a moment.</li>';$('#count').textContent='Could not connect to the store database.';console.error('Live catalogue load failed:',error);});
 cart.subscribe(()=>{header.setCount(cart.count());if($('#cart-dialog').open)renderCart();});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;state.category=b.dataset.cat;for(const c of $('#chips').children)c.setAttribute('aria-pressed',String(c===b));renderGrid();});
 $('#q').addEventListener('input',e=>{state.query=e.target.value;renderGrid();});$('#sort').addEventListener('change',e=>{state.sort=e.target.value;renderGrid();});
