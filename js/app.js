@@ -25,7 +25,7 @@ if(!config.features.search)$('#q').hidden=true;if(!config.features.sort)$('#sort
 const header=mountHeader($('#site-header'),{config,onCartClick:()=>{lastFocus=null;renderCart();$('#cart-dialog').showModal();}});
 mountFooter($('#site-footer'),{config});header.setCount(cart.count());
 function applyStorefront(settings){
- const heroRoot=$('.hero');if(heroRoot)heroRoot.classList.remove('is-loading');
+ const heroRoot=$('.hero');if(heroRoot){heroRoot.classList.remove('is-loading');heroRoot.setAttribute('aria-busy','false');}
  const s=settings||{},store=s.store||{},hero=s.hero||{},editorial=s.editorial||{},contact=s.contact||{},delivery=s.delivery||{};
  Object.assign(config.store,store);
  if(delivery.note)config.delivery.note=delivery.note;
@@ -48,7 +48,7 @@ renderChips();renderGrid();
 // Load the storefront independently from the product catalogue. The hero and brand copy
 // should not wait for product images, stock data, or catalogue rendering.
 loadPublicStorefront().then(storefront=>applyStorefront(storefront.settings)).catch(error=>{
- const hero=$('.hero');if(hero){hero.classList.remove('is-loading');$('#hero-title').textContent='Store temporarily unavailable';$('#hero-sub').textContent='Please refresh in a moment.';}
+ const hero=$('.hero');if(hero){hero.classList.remove('is-loading');hero.setAttribute('aria-busy','false');$('#hero-title').textContent='Store temporarily unavailable';$('#hero-sub').textContent='Please refresh in a moment.';}
  console.error('Live storefront settings failed:',error);
 });
 loadPublicCatalogue().then(catalogue=>{
