@@ -28,11 +28,11 @@ const records = [
   ['jacket-oxblood-biker','Oxblood Biker','Jackets',['jackets/oxblood-biker_01.webp','jackets/oxblood-biker_02.webp','jackets/oxblood-biker_03.webp','jackets/oxblood-biker_04.webp','jackets/oxblood-biker_05.webp','jackets/oxblood-biker_06.webp','jackets/oxblood-biker_07.webp','jackets/oxblood-biker_08.webp'],'A biker-inspired silhouette in a rich oxblood tone. A deeper colour choice for adding warmth and character to an outfit.',8200],
 ];
 
-export const products = Object.freeze(records.map(([id,name,category,files,description,price]) => ({
+export const products = records.map(([id,name,category,files,description,price]) => ({
   id, name, category, price, compareAt: null, tone: '#d9d2c5',
   images: files.map(getImageUrl), imagePaths: [...files],
   sizes: category === 'Bags' ? ['One Size'] : category === 'Gloves' ? ['S','M','L'] : ['S','M','L','XL'],
-  description,
-})));
+  description, colors: [], videos: [],
+}));
 export function getProducts() { return [...products]; }
 export function getProduct(id) { return products.find(item => item.id === id) ?? null; }
