@@ -16,10 +16,10 @@ function imageUrl(image) {
 async function loadProduct() {
   if (!id) throw new Error('No product reference was provided.');
   if (!endpoint) throw new Error('The CHHALA catalogue service is not configured.');
-  const response = await fetch(endpoint + '/api/catalogue');
-  if (!response.ok) throw new Error('The product catalogue could not be loaded (' + response.status + ').');
+  const response = await fetch(endpoint + '/api/catalogue/' + encodeURIComponent(id), { headers: { Accept: 'application/json' }, cache: 'force-cache' });
+  if (!response.ok) throw new Error(response.status === 404 ? 'This piece may no longer be listed.' : 'The product could not be loaded (' + response.status + ').');
   const data = await response.json();
-  const product = (data.products || []).find(item => String(item.id) === String(id));
+  const product = data.product;
   if (!product) throw new Error('This piece may no longer be listed.');
   return product;
 }
