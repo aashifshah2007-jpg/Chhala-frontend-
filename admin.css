@@ -110,3 +110,9 @@ canvas{max-width:100%}
 .product-admin-card>label{display:block;}
 .product-admin-card>button{width:calc(100% - 34px);margin-bottom:17px;}
 @media(max-width:520px){.product-admin-gallery{grid-template-columns:minmax(0,1fr) 52px;min-height:190px}.product-admin-hero{height:190px}.product-admin-thumbs img{width:52px;height:56px}.product-admin-placeholder{min-height:190px}}
+
+
+/* Product thumbnails in the Orders table. */
+.order-item-thumb{width:48px;height:56px;flex:none;object-fit:cover;border:1px solid var(--ch-line);border-radius:6px;background:var(--ch-ivory)}
+.order-item-placeholder{display:grid;place-items:center;color:var(--ch-muted);font:600 10px ui-monospace,monospace}
+#orders td:nth-child(3){min-width:230px}
