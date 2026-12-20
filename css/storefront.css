@@ -139,3 +139,6 @@ dialog[open]{animation:chhala-dialog-in .38s cubic-bezier(.2,.8,.2,1) both}
 .colour-option input:focus-visible+.colour-swatch{outline-color:var(--chhala-espresso)}
 .colour-option small{font-size:10px;color:var(--chhala-cocoa)}
 .detail__gallery video{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--chhala-ivory-2)}
+
+.product-gallery video{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--chhala-ivory-2)}
+.product-info .sizes .size{display:inline-flex;margin:0 7px 7px 0;padding:8px 12px;border:1px solid var(--chhala-border);background:#fff;font-size:11px}
