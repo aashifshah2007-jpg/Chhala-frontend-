@@ -14,6 +14,9 @@ button,input,select{font:inherit}
 .announce{margin:0;padding:9px 16px;text-align:center;background:var(--chhala-espresso);color:var(--chhala-ivory);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
 #site-header{position:sticky;top:0;z-index:30;min-height:76px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:24px;background:rgba(251,250,247,.94);border-bottom:1px solid rgba(74,44,27,.10);backdrop-filter:blur(16px)}
 .brand{font-family:var(--chhala-sans);font-size:17px;letter-spacing:.38em;font-weight:500}
+.brand{display:inline-flex;align-items:center;flex:0 0 auto;letter-spacing:0}
+.brand img{display:block;width:46px;height:46px;max-width:none;object-fit:contain;border-radius:50%}
+@media(max-width:600px){.brand img{width:40px;height:40px}}
 .site-nav{display:flex;align-items:center;gap:clamp(18px,3vw,44px);margin-left:auto}
 .site-nav a,.cart-btn{font-size:9px;letter-spacing:.2em;text-transform:uppercase;transition:color .3s ease}
 .site-nav a:hover,.cart-btn:hover{color:var(--chhala-cognac)}
