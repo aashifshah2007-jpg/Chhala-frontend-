@@ -116,3 +116,7 @@ canvas{max-width:100%}
 .order-item-thumb{width:48px;height:56px;flex:none;object-fit:cover;border:1px solid var(--ch-line);border-radius:6px;background:var(--ch-ivory)}
 .order-item-placeholder{display:grid;place-items:center;color:var(--ch-muted);font:600 10px ui-monospace,monospace}
 #orders td:nth-child(3){min-width:230px}
+
+.order-item-link{color:inherit;text-decoration:none;border-radius:7px}
+.order-item-link:hover{background:var(--ch-ivory);color:var(--ch-espresso)}
+.order-item-link:focus-visible{outline:2px solid var(--ch-gold);outline-offset:2px}
