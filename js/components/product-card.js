@@ -6,8 +6,9 @@ const priceHTML = (p, money) => p.price !== null && p.price !== undefined && Num
 
 export function productCard(p, money) {
   const second = p.images?.[1];
+  const hero = p.images?.[0] ? `<img src="${esc(p.images[0])}" alt="${esc(p.name)}" width="600" height="750" loading="lazy">` : '<span class="card__placeholder">CHHALA</span>';
   const swatches = (p.colors || []).map(c => `<span class="colour-dot" title="${esc(c.name)}" style="--swatch:${esc(c.hex)}"></span>`).join('');
-  return `<li><button class="card__open" type="button" data-open="${esc(p.id)}"><span class="card__media" style="--tone:${esc(p.tone || '#d9d2c5')}"><img src="${esc(p.images?.[0] ?? '')}" alt="${esc(p.name)}" width="600" height="750" loading="lazy">${second ? `<img class="card__secondary" src="${esc(second)}" alt="" width="600" height="750" loading="lazy">` : ''}</span><span class="card__name">${esc(p.name)}</span><span class="card__price">${priceHTML(p,money)}</span>${swatches ? `<span class="card__swatches" aria-label="Available colours">${swatches}</span>` : ''}<span class="card__description">${esc(p.description)}</span><span class="card__stock">${p.stockQty === 0 ? 'Out of stock' : p.stockQty !== undefined ? 'In stock' : 'Availability checked at checkout'}</span></button></li>`;
+  return `<li><button class="card__open" type="button" data-open="${esc(p.id)}"><span class="card__media" style="--tone:${esc(p.tone || '#d9d2c5')}"> ${hero}${second ? `<img class="card__secondary" src="${esc(second)}" alt="" width="600" height="750" loading="lazy">` : ''}</span><span class="card__name">${esc(p.name)}</span><span class="card__price">${priceHTML(p,money)}</span>${swatches ? `<span class="card__swatches" aria-label="Available colours">${swatches}</span>` : ''}<span class="card__description">${esc(p.description)}</span><span class="card__stock">${p.stockQty === 0 ? 'Out of stock' : p.stockQty !== undefined ? 'In stock' : 'Availability checked at checkout'}</span></button></li>`;
 }
 
 export function productDetail(p, money) {
