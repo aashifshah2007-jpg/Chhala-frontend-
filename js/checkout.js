@@ -461,6 +461,22 @@ export function mountCheckout(dialog, { cart, config, money, submit }) {
       const result = await submit(order);
 
       if (result?.ok === true && result.orderId) {
+        const confirmationItems = cartItems.map((item) => {
+          const product = item.product || {};
+          const details = [
+            item.size ? 'Size: ' + esc(item.size) : '',
+            item.color ? 'Colour: ' + esc(item.color) : ''
+          ].filter(Boolean).join(' · ');
+          return `
+            <li class="flex justify-between gap-3 py-2 border-b">
+              <span>
+                <strong>${esc(item.qty)} × ${esc(product.name || item.id)}</strong>
+                ${details ? '<span class="block muted text-xs">' + details + '</span>' : ''}
+              </span>
+              <span>${esc(money(product.price))}</span>
+            </li>
+          `;
+        }).join('');
         cart.clear();
 
         dialog.innerHTML = `
@@ -471,6 +487,8 @@ export function mountCheckout(dialog, { cart, config, money, submit }) {
               <strong>${esc(result.orderId)}</strong>.
               The store will contact you.
             </p>
+            <h3 class="mt-4">Your order</h3>
+            <ul class="lines">${confirmationItems}</ul>
             <button class="btn btn--block" type="button" data-close>
               Keep shopping
             </button>
