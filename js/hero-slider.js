@@ -10,9 +10,10 @@ function mountHero(settings){
  root.querySelectorAll('.hero__media,.hero__controls').forEach(node=>node.remove());
  const title=root.querySelector('#hero-title'),sub=root.querySelector('#hero-sub'),eyebrow=root.querySelector('.eyebrow'),cta=root.querySelector('.btn');
  const media=slides.map((slide,i)=>{
-  const path=slide.image_path||slide.imagePath||'';
-  if(!path)return null;
-  const img=document.createElement('img');img.className='hero__media'+(i===0?' is-active':'');img.src=publicMedia(path);img.alt='';img.setAttribute('aria-hidden','true');img.loading=i===0?'eager':'lazy';root.prepend(img);return img;
+  const path=slide.image_path||slide.imagePath||'lookbook/noir-street_01.webp';
+  const img=document.createElement('img');img.className='hero__media'+(i===0?' is-active':'');img.src=publicMedia(path);img.alt='CHHALA campaign';img.setAttribute('aria-hidden','true');img.loading=i===0?'eager':'lazy';
+  img.addEventListener('error',()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src=publicMedia('lookbook/noir-street_01.webp');}else{img.style.display='none';}}, {once:false});
+  root.prepend(img);return img;
  });
  let active=0,timer=null;
  function show(index){
