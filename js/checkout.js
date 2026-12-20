@@ -287,24 +287,14 @@ export function mountCheckout(dialog, { cart, config, money, submit }) {
           "
         >
           <p style="margin-bottom:10px;font-weight:bold;">
-            Scan QR to Pay
+            Bank transfer proof
           </p>
 
-          <!-- Replace with the store's genuine payment QR code. -->
-          <img
-            src="assets/images/qr.jpg"
-            alt="Store payment QR code"
-            style="
-              display:block;
-              margin:0 auto 10px;
-              width:200px;
-              max-width:100%;
-              border:1px solid #ccc;
-            "
-          >
-
           <p style="font-size:12px;color:#666;margin-bottom:10px;">
-            After paying, upload your payment screenshot below.
+            CHHALA has not configured a payment QR or online payment gateway.
+            Only transfer using bank details provided directly by the store.
+            Upload one payment-proof image or a PDF; only the PDF's first page
+            will be attached.
           </p>
 
           <input
