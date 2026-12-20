@@ -6,7 +6,7 @@ export const config = Object.freeze({
   delivery: { note: 'The store confirms availability, final total and delivery fee before dispatch.' },
   payments: [
     { id: 'cod', label: 'Cash on delivery', instructions: 'Pay when your order arrives.' },
-    { id: 'bank', label: 'Bank transfer', instructions: 'Scan the store QR, pay, then upload your screenshot or PDF.' },
+    { id: 'bank', label: 'Bank transfer', instructions: 'Use bank details provided directly by the store, then upload proof. No QR or online payment is available.' },
   ],
   features: { search: true, sort: true },
   orders: { endpoint: 'https://chhala-backend-3.onrender.com', mock: false },
