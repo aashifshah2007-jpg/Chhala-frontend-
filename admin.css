@@ -71,3 +71,21 @@ canvas{max-width:100%}
  #login-view .panel{padding:28px 22px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Editorial refinement: warm gallery-like admin workspace. */
+.dashboard-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:4px 0 22px;padding:clamp(22px,3vw,38px);background:linear-gradient(110deg,#f1e8d9 0%,#faf7f0 58%,#e9dfcf 100%);border:1px solid #e2d5c2;border-radius:18px}
+.dashboard-eyebrow{margin:0 0 12px;color:var(--ch-gold-deep);font:500 10px/1.4 ui-monospace,monospace;letter-spacing:.2em}
+.dashboard-intro h1{margin:0;color:var(--ch-espresso);font:400 clamp(30px,4vw,46px)/.98 Georgia,serif;letter-spacing:-.035em}
+.dashboard-intro p:not(.dashboard-eyebrow){margin:12px 0 0;color:var(--ch-muted);font-size:13px;line-height:1.65}
+.dashboard-live{display:inline-flex;align-items:center;gap:8px;flex:none;padding:9px 12px;border:1px solid #d8c9b5;border-radius:999px;background:rgba(255,254,250,.72);color:var(--ch-brown);font:500 9px ui-monospace,monospace;letter-spacing:.12em}
+.dashboard-live i{width:7px;height:7px;border-radius:50%;background:#78916b;box-shadow:0 0 0 3px rgba(120,145,107,.13)}
+#dashboard-view .grid> .panel{transition:transform .2s ease,border-color .2s ease,background-color .2s ease}
+#dashboard-view .grid> .panel:hover{border-color:#d6c4a9}
+#products article{padding:18px;border-radius:16px}
+#products article>a{width:100%;justify-content:center}
+#products article [data-price],#products article [data-stock]{font-variant-numeric:tabular-nums}
+#stockrows tr{transition:background-color .18s ease}
+#history>div{padding:10px 0}
+#dashboard-view button:focus-visible,#dashboard-view a:focus-visible,#dashboard-view input:focus-visible,#dashboard-view select:focus-visible,#dashboard-view textarea:focus-visible{outline:2px solid var(--ch-gold);outline-offset:3px}
+@media(max-width:700px){.dashboard-intro{align-items:flex-start;flex-direction:column;gap:16px;margin-top:2px;padding:22px}.dashboard-intro h1{max-width:12ch}.dashboard-live{align-self:flex-start}}
