@@ -227,8 +227,10 @@ async function processScreenshot(file) {
 }
 
 export function mountCheckout(dialog, { cart, config, money, submit }) {
-  const clientRef =
-    `web-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  // One cryptographically strong idempotency key per checkout session.
+  // Keep it unchanged across retries so a timed-out response cannot create
+  // a second order when the original request was already accepted.
+  const clientRef = crypto.randomUUID();
 
   const payments = Array.isArray(config.payments) ? config.payments : [];
 
