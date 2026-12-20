@@ -144,3 +144,10 @@ dialog[open]{animation:chhala-dialog-in .38s cubic-bezier(.2,.8,.2,1) both}
 .product-info .sizes .size{display:inline-flex;margin:0 7px 7px 0;padding:8px 12px;border:1px solid var(--chhala-border);background:#fff;font-size:11px}
 
 .card__placeholder{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(145deg,#eee8df,#d9cbbd);color:#76533e;font-family:var(--chhala-serif);font-size:clamp(22px,3vw,36px);letter-spacing:.22em}
+
+/* Prevent stale hardcoded campaign copy flashing before live storefront settings arrive. */
+.hero.is-loading .eyebrow,
+.hero.is-loading #hero-title,
+.hero.is-loading #hero-sub,
+.hero.is-loading > .btn { visibility: hidden; }
+.hero:not(.is-loading) { }
