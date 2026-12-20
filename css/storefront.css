@@ -116,3 +116,14 @@ dialog[open]{animation:chhala-dialog-in .38s cubic-bezier(.2,.8,.2,1) both}
 
 .card__stock{display:block;margin-top:4px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--chhala-cognac)}
 .stock-status{margin:10px 0;color:var(--chhala-cognac);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+
+
+/* Clear, accessible sizing help inside the product detail panel. */
+.size-guide-trigger{display:inline-flex;margin:4px 0 16px;padding:8px 0;border:0;border-bottom:1px solid var(--chhala-cognac);background:transparent;color:var(--chhala-cognac);font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.size-guide{margin:0 0 18px;padding:18px;background:var(--chhala-ivory-2);border:1px solid var(--chhala-border)}
+.size-guide h3{margin:0 0 7px;font:400 26px var(--chhala-serif);color:var(--chhala-walnut)}
+.size-guide p{font-size:11px;line-height:1.7;color:var(--chhala-cocoa)}
+.size-guide__table{display:grid;gap:0;margin:14px 0;border-top:1px solid var(--chhala-sand)}
+.size-guide__table>div{display:grid;grid-template-columns:.55fr 1fr 1fr;gap:8px;padding:9px 4px;border-bottom:1px solid var(--chhala-sand);font-size:10px}
+.size-guide__table>div:first-child{color:var(--chhala-cognac);text-transform:uppercase;letter-spacing:.08em}
+.size-guide__note{margin-bottom:0;font-size:10px!important}
