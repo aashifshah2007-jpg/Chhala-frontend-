@@ -8,7 +8,7 @@ import { productCard, productDetail } from './components/product-card.js';
 import { mountCheckout } from './checkout.js';
 import { submitOrder } from './order-service.js';
 import { getApprovedReviews, submitReview, reviewListHTML } from './reviews.js';
-import { loadPublicCatalogue } from './catalogue.js';
+import { loadPublicCatalogue, loadPublicStorefront } from './catalogue.js';
 const $=s=>document.querySelector(s), money=makeMoney(config.currency);
 let storage=null; try{storage=window.localStorage;}catch{}
 const cart=createCart({catalog:products,storage}), state={category:'All',sort:'featured',query:''};
@@ -23,7 +23,31 @@ document.title=config.store.name;$('#announce').textContent=config.announcement;
 const wa=$('#contact-whatsapp'),em=$('#contact-email'),digits=String(config.store.phone||'').replace(/\D/g,'');if(digits){wa.href=`https://wa.me/${digits}`;wa.hidden=false;}if(config.store.email){em.href=`mailto:${config.store.email}`;em.hidden=false;}
 if(!config.features.search)$('#q').hidden=true;if(!config.features.sort)$('#sort').hidden=true;
 const header=mountHeader($('#site-header'),{config,onCartClick:()=>{lastFocus=null;renderCart();$('#cart-dialog').showModal();}});
-mountFooter($('#site-footer'),{config});renderChips();renderGrid();header.setCount(cart.count());loadPublicCatalogue().then(catalogue=>{const localById=new Map(products.map(product=>[product.id,product]));const liveProducts=(catalogue||[]).map(remote=>{const local=localById.get(String(remote.id));const remoteImages=(remote.images||[]).map(image=>typeof image==='string'?image:image.url).filter(Boolean);return{id:String(remote.id),name:String(remote.name||''),category:String(remote.category||'Other'),price:remote.price===null||remote.price===undefined?null:Number(remote.price),compareAt:null,tone:local?.tone||'#d9d2c5',images:remoteImages.length?remoteImages:(local?.images||[]),videos:Array.isArray(remote.videos)?remote.videos:[],sizes:Array.isArray(remote.sizes)&&remote.sizes.length?remote.sizes:(local?.sizes||[]),colors:Array.isArray(remote.colors)?remote.colors:(local?.colors||[]),description:String(remote.description||local?.description||''),stockQty:Number(remote.stock_qty)}});if(liveProducts.length){products.splice(0,products.length,...liveProducts);}cart.syncCatalog(products);catalogReady=true;renderChips();renderGrid();}).catch(error=>{catalogReady=true;cart.syncCatalog(products);console.warn('Live product catalogue unavailable:',error)});
+mountFooter($('#site-footer'),{config});header.setCount(cart.count());
+function applyStorefront(settings){
+ const s=settings||{},store=s.store||{},hero=s.hero||{},editorial=s.editorial||{},contact=s.contact||{},delivery=s.delivery||{};
+ Object.assign(config.store,store);
+ if(delivery.note)config.delivery.note=delivery.note;
+ if(Array.isArray(s.payments)){config.payments.splice(0,config.payments.length,...s.payments.filter(p=>p&&p.enabled!==false));}
+ document.title=(store.name||config.store.name)+' — '+(hero.title||'Collection');
+ $('#announce').textContent=s.announcement||'';
+ $('#hero-title').textContent=hero.title||store.tagline||'';
+ $('#hero-sub').textContent=hero.subtitle||store.intro||'';
+ const eyebrow=$('.hero .eyebrow'),cta=$('.hero .btn');
+ if(eyebrow&&hero.eyebrow)eyebrow.textContent=hero.eyebrow;
+ if(cta){cta.textContent=hero.button_label||'Explore collection';cta.href=hero.button_url||'#catalog';}
+ const editorialRoot=$('.editorial-split');
+ if(editorialRoot){const h=editorialRoot.querySelector('h2'),p=editorialRoot.querySelector('p:not(.editorial-kicker)'),img=editorialRoot.querySelector('img'),link=editorialRoot.querySelector('a');if(h&&editorial.title)h.textContent=editorial.title;if(p&&editorial.body)p.textContent=editorial.body;if(img&&editorial.image_path)img.src=publicMediaUrl(editorial.image_path);if(link){link.textContent=editorial.link_label||'Our story';link.href=editorial.link_url||'about.html';}}
+ const contactRoot=$('#contact');if(contactRoot){const h=contactRoot.querySelector('h2'),p=contactRoot.querySelector('p:not(.eyebrow)');if(h&&contact.title)h.textContent=contact.title;if(p&&contact.body)p.textContent=contact.body;}
+ const wa=$('#contact-whatsapp'),em=$('#contact-email'),digits=String(store.phone||'').replace(/\D/g,'');if(wa){wa.hidden=!digits;if(digits)wa.href='https://wa.me/'+digits;}if(em){em.hidden=!store.email;if(store.email)em.href='mailto:'+store.email;}
+ document.dispatchEvent(new CustomEvent('chhala:storefront',{detail:s}));
+}
+function publicMediaUrl(path){const base=String(config.supabaseUrl||'').replace(/\/+$/,'');return base+'/storage/v1/object/public/product-images/'+String(path||'').replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');}
+renderChips();renderGrid();
+Promise.all([loadPublicCatalogue(),loadPublicStorefront()]).then(([catalogue,storefront])=>{
+ const liveProducts=(catalogue||[]).map(remote=>({id:String(remote.id),name:String(remote.name||''),category:String(remote.category||'Other'),price:remote.price===null||remote.price===undefined?null:Number(remote.price),compareAt:null,tone:'#d9d2c5',images:(remote.images||[]).map(image=>typeof image==='string'?image:image.url).filter(Boolean),videos:Array.isArray(remote.videos)?remote.videos:[],sizes:Array.isArray(remote.sizes)?remote.sizes:[],colors:Array.isArray(remote.colors)?remote.colors:[],description:String(remote.description||''),stockQty:Number(remote.stock_qty)}));
+ products.splice(0,products.length,...liveProducts);cart.syncCatalog(products);catalogReady=true;renderChips();renderGrid();applyStorefront(storefront.settings);
+}).catch(error=>{catalogReady=false;cart.syncCatalog([]);$('#grid').innerHTML='<li class="catalog-error">The live catalogue is temporarily unavailable. Please refresh in a moment.</li>';$('#count').textContent='Could not connect to the store database.';console.error('Supabase storefront load failed:',error);});
 cart.subscribe(()=>{header.setCount(cart.count());if($('#cart-dialog').open)renderCart();});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;state.category=b.dataset.cat;for(const c of $('#chips').children)c.setAttribute('aria-pressed',String(c===b));renderGrid();});
 $('#q').addEventListener('input',e=>{state.query=e.target.value;renderGrid();});$('#sort').addEventListener('change',e=>{state.sort=e.target.value;renderGrid();});
