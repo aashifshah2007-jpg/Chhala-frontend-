@@ -3,7 +3,7 @@ import { esc } from './format.js';
 
 const root = document.getElementById('product');
 const id = new URLSearchParams(location.search).get('id');
-const endpoint = String(config.orders?.endpoint || '').replace(/\\/+$/, '');
+const endpoint = String(config.orders?.endpoint || '').replace(/\/+$/, '');
 const money = n => n !== null && n !== undefined && Number.isFinite(Number(n))
   ? 'NPR ' + Number(n).toLocaleString('en-NP')
   : 'Price to be confirmed';
