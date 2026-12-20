@@ -33,6 +33,7 @@ export function createCart({ catalog, storage = null }) {
 
   const api = {
     syncCatalog(items) {
+      byId.clear();
       for (const p of items || []) byId.set(p.id, p);
       lines = lines.map(clean).filter(Boolean);
       commit();
