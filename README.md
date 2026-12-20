@@ -1,23 +1,54 @@
 # CHHALA storefront
 
-Plain HTML, CSS and native JavaScript modules. No framework, no build step. Built to be copied per client.
+A reusable, static storefront built with semantic HTML, CSS and native JavaScript modules. There is no frontend build step or framework.
 
-## Run
-Modules need an HTTP server (opening `index.html` as a file will not work):
-`npm start`, then open http://localhost:8080 (uses Python 3; any static server works).
+## Project structure
 
-## Test
-- `npm test`: unit tests for cart, checkout validation and the order service (Node 20+, no installs).
-- `npm run test:e2e`: Playwright browser tests. Install first: `npm i -D @playwright/test && npx playwright install chromium`.
+- `index.html`, `collections.html`, `product.html`, `checkout.html` and other root HTML files are the storefront pages.
+- `css/` contains shared storefront styles and design tokens.
+- `js/` contains reusable storefront modules for products, cart, checkout, inventory, reviews and API access.
+- `admin.html`, `admin.css` and `admin.js` are the private administration interface. The admin page reuses the shared browser-safe configuration and formatting helpers.
+- `data/chhala-media-manifest.json` documents the CHHALA media catalogue.
+- `supabase/` contains database setup and migration SQL.
+- `tests/` contains Node.js unit tests.
 
-## Deploy
-Drag the folder to Netlify or connect the repo. No build command; publish directory is the project root.
+## Run locally
 
-## Before launch (placeholders in this starter)
-Sample products, sample prices and a placeholder image. Empty contact details. No order endpoint, so checkout reports that ordering is not switched on. Bank-transfer instructions are generic. No payment is processed, and a transfer screenshot is never treated as proof of payment.
+Use Node.js 20+ and Python 3:
 
-See `docs/` for architecture, client setup and backend integration.
+```sh
+npm start
+```
 
+Then open http://localhost:8080. Do not open the HTML files directly from the filesystem; ES modules require an HTTP server.
 
-## CHHALA catalogue
-The active catalogue and Supabase Storage media manifest are documented in `CHHALA-MANIFEST-SETUP.md`. The manifest JSON is `data/chhala-media-manifest.json`. Follow that guide before connecting production credentials or enabling checkout.
+## Tests
+
+```sh
+npm test
+```
+
+The optional browser test command requires Playwright to be installed and a corresponding E2E spec to exist.
+
+## Deployment
+
+Deploy the repository root as the Netlify publish directory. No build command is required. The backend is a separate Node.js service in the `Chhala-backend` repository.
+
+## Configuration and security
+
+- Browser configuration lives in `js/config.js`. Only public values belong here, such as the Supabase project URL and publishable/anon key.
+- Never put a Supabase service-role key, Resend API key, database password or other private secret in this repository or any browser JavaScript.
+- Backend secrets belong in the Render service environment.
+- Admin access is enforced by the backend. A successful Supabase sign-in alone does not grant administrator permissions; the authenticated user must be present in the backend's admin allowlist.
+- Keep payment verification and order-status changes on the backend/database side. A customer-uploaded payment image is not proof that a transfer was received.
+
+## Reusing this project for another store
+
+1. Copy the repository and change the store identity, copy, logo and design tokens.
+2. Replace the public configuration in `js/config.js` with that client's own Supabase project URL, publishable key and backend URL.
+3. Create the client's database using the reviewed SQL in `supabase/`.
+4. Deploy a separate backend and set its private environment variables in the hosting provider.
+5. Configure the storefront and admin allowed origins on the backend.
+6. Test checkout, order status, inventory, reviews, admin authorization and email delivery before launch.
+
+Do not reuse another client's credentials, database, admin users, storage buckets or API secrets.
