@@ -28,8 +28,6 @@ Then open http://localhost:8080. Do not open the HTML files directly from the fi
 npm test
 ```
 
-The optional browser test command requires Playwright to be installed and a corresponding E2E spec to exist.
-
 ## Deployment
 
 Deploy the repository root as the Netlify publish directory. No build command is required. The backend is a separate Node.js service in the `Chhala-backend` repository.
