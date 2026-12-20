@@ -127,3 +127,15 @@ dialog[open]{animation:chhala-dialog-in .38s cubic-bezier(.2,.8,.2,1) both}
 .size-guide__table>div{display:grid;grid-template-columns:.55fr 1fr 1fr;gap:8px;padding:9px 4px;border-bottom:1px solid var(--chhala-sand);font-size:10px}
 .size-guide__table>div:first-child{color:var(--chhala-cognac);text-transform:uppercase;letter-spacing:.08em}
 .size-guide__note{margin-bottom:0;font-size:10px!important}
+
+/* Product colour selectors and video media */
+.card__swatches{display:flex;gap:7px;margin-top:9px;align-items:center}
+.colour-dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--swatch);border:1px solid rgba(40,30,20,.22)}
+.colour-options{display:flex;flex-wrap:wrap;gap:12px}
+.colour-option{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.colour-option input{position:absolute;opacity:0;pointer-events:none}
+.colour-swatch{display:inline-block;width:27px;height:27px;border-radius:50%;background:var(--swatch);border:1px solid rgba(40,30,20,.25);outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s ease,transform .2s ease}
+.colour-option input:checked+.colour-swatch{outline-color:var(--chhala-cognac);transform:scale(1.08)}
+.colour-option input:focus-visible+.colour-swatch{outline-color:var(--chhala-espresso)}
+.colour-option small{font-size:10px;color:var(--chhala-cocoa)}
+.detail__gallery video{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--chhala-ivory-2)}
