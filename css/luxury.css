@@ -31,3 +31,23 @@ body{animation:chhala-page-in .55s ease both}
 @keyframes chhala-page-in{from{opacity:.82}to{opacity:1}}
 @media(max-width:760px){.nav-toggle{display:flex;order:3}#site-header{position:relative;z-index:50}#site-header .site-nav{position:absolute;left:0;right:0;top:100%;display:grid;gap:0;padding:10px 22px 20px;background:rgba(247,243,236,.985);box-shadow:0 18px 28px #291b1614;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}#site-header.is-menu-open .site-nav{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}#site-header .site-nav a{padding:13px 0;border-bottom:1px solid #49302416}}
 @media(prefers-reduced-motion:reduce){body{animation:none}.site-loader,.nav-toggle span{transition:none}.site-loader i:after{animation:none}}
+
+
+/* CHHALA signature hero: layered parallax zoom + tactile 3D editorial details. */
+.hero{isolation:isolate;overflow:hidden;--hero-scroll-scale:1.02;--hero-scroll-y:0px;--hero-pointer-x:0deg;--hero-pointer-y:0deg}
+.hero__media{transform:translate3d(0,var(--hero-scroll-y),0) scale(var(--hero-scroll-scale))!important;transform-origin:center center;will-change:transform}
+.hero__media.is-active{transform:translate3d(0,var(--hero-scroll-y),0) scale(var(--hero-scroll-scale))!important}
+.hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(25,15,11,.58),rgba(25,15,11,.12) 58%,rgba(25,15,11,.2)),linear-gradient(0deg,rgba(25,15,11,.38),transparent 55%)}
+.hero-depth{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;perspective:1100px}
+.hero-depth__halo{position:absolute;width:min(44vw,610px);aspect-ratio:1;right:8%;top:9%;border:1px solid #f7f3ec45;border-radius:50%;box-shadow:0 0 0 24px #f7f3ec08,0 0 0 58px #f7f3ec06;transform:translate3d(0,var(--hero-scroll-y),0) rotateX(var(--hero-pointer-y)) rotateY(var(--hero-pointer-x))}
+.hero-depth__orbit{position:absolute;width:min(35vw,480px);height:min(13vw,170px);right:10%;top:27%;border:1px solid #d8c4a46b;border-radius:50%;transform:rotate(-28deg) rotateX(66deg) translateZ(50px);box-shadow:0 0 32px #d8c4a41a}
+.hero-depth__orbit--two{width:min(29vw,390px);height:min(10vw,130px);right:13%;top:33%;transform:rotate(24deg) rotateX(68deg) translateZ(85px);border-color:#fffdfc48}
+.hero-depth__plaque{position:absolute;right:clamp(28px,9vw,140px);bottom:clamp(55px,10vh,125px);display:grid;gap:13px;width:clamp(150px,17vw,230px);padding:20px 22px;color:#f7f3ec;background:linear-gradient(145deg,#f7f3ec25,#291b164f);border:1px solid #f7f3ec55;box-shadow:0 22px 60px #120b0870,inset 0 1px #ffffff38;backdrop-filter:blur(13px);transform:translate3d(0,var(--hero-scroll-y),30px) rotateY(calc(var(--hero-pointer-x)*-.7)) rotateX(calc(var(--hero-pointer-y)*.7));transform-style:preserve-3d;transition:transform .22s ease}
+.hero-depth__plaque i,.hero-depth__plaque small{font:500 8px/1.5 var(--font-sans);font-style:normal;letter-spacing:.22em;opacity:.8}
+.hero-depth__plaque b{font:400 clamp(23px,3vw,39px)/.95 var(--font-display);letter-spacing:.03em}
+.hero-depth__spark{position:absolute;width:7px;height:7px;border:1px solid #f7f3ec;border-radius:50%;box-shadow:0 0 22px 5px #f7f3ec55}
+.hero-depth__spark--one{right:28%;top:24%}.hero-depth__spark--two{right:17%;top:57%;width:4px;height:4px}
+.hero>*:not(.hero__media):not(.hero-depth){z-index:2}
+.hero__controls{position:relative;z-index:3}
+@media(max-width:760px){.hero-depth__halo{width:70vw;right:-12%;top:16%}.hero-depth__orbit{width:55vw;height:22vw;right:-4%;top:34%}.hero-depth__orbit--two{width:48vw;height:18vw;right:0;top:39%}.hero-depth__plaque{right:18px;bottom:40px;width:145px;padding:13px 15px;gap:8px}.hero-depth__plaque b{font-size:24px}.hero-depth__plaque i,.hero-depth__plaque small{font-size:7px}.hero:after{background:linear-gradient(90deg,rgba(25,15,11,.48),rgba(25,15,11,.12)),linear-gradient(0deg,rgba(25,15,11,.48),transparent 65%)}}
+@media(prefers-reduced-motion:reduce){.hero__media,.hero-depth__halo,.hero-depth__plaque{transform:none!important;transition:none!important;will-change:auto}.hero-depth__orbit{transform:none}}
