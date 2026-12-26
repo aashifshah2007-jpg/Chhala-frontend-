@@ -123,7 +123,7 @@ canvas{max-width:100%}
 
 /* KPI loading: fixed card geometry with a warm sand shimmer and 220ms reveal. */
 #dashboard-view .kpi-card{position:relative;isolation:isolate;min-height:116px;overflow:hidden}
-#dashboard-view .kpi-card .kpi-value{min-height:1.25em;opacity:0;transition:opacity 220ms ease}
+#dashboard-view .kpi-card .kpi-value{display:block;min-height:1.25em;opacity:0;transition:opacity 220ms ease}
 #dashboard-view .kpi-card.is-ready .kpi-value{opacity:1}
 #dashboard-view .kpi-card::after{content:"";position:absolute;left:20px;bottom:27px;width:min(72%,170px);height:20px;border-radius:5px;background:linear-gradient(90deg,#f0eae0 0%,#e6dfd2 48%,#f0eae0 100%);background-size:220% 100%;opacity:0;pointer-events:none;transition:opacity 220ms ease}
 #dashboard-view .kpi-card.is-loading::after{opacity:1;animation:chhala-kpi-shimmer 1.25s ease-in-out infinite}
