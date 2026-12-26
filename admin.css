@@ -144,3 +144,12 @@ canvas{max-width:100%}
 .admin-loading__rule i{position:absolute;inset:0;display:block;background:var(--ch-gold);transform:scaleX(0);transform-origin:left;animation:admin-loader-sweep 1.35s cubic-bezier(.55,.05,.25,1) infinite}
 @keyframes admin-loader-sweep{0%{transform:scaleX(0);transform-origin:left}55%{transform:scaleX(1);transform-origin:left}56%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 @media(prefers-reduced-motion:reduce){.admin-loading{transition:none}.admin-loading__rule i{animation:none;transform:scaleX(1)}}
+
+/* Unified CHHALA loading identity: espresso field, ivory uppercase wordmark. */
+.admin-loading{background:#241C16!important;color:#F4F0E8!important;opacity:0;transition:opacity 220ms ease,visibility 220ms ease}
+.admin-loading.is-visible{opacity:1;visibility:visible}
+.admin-loading__wordmark{font:400 clamp(30px,5vw,44px)/1.1 Inter,"DM Sans",Arial,sans-serif!important;letter-spacing:.32em!important;text-indent:.32em;text-transform:uppercase;color:#F4F0E8!important}
+.admin-loading__inner>p{color:rgba(244,240,232,.72)!important;font:400 8px/1.5 Inter,"DM Sans",Arial,sans-serif!important;letter-spacing:.28em!important}
+.admin-loading__rule{background:rgba(244,240,232,.35)!important}
+.admin-loading__rule i{background:#F4F0E8!important}
+@media(prefers-reduced-motion:reduce){.admin-loading{transition:opacity 220ms ease,visibility 220ms ease}.admin-loading__rule i{animation:none;transform:scaleX(1)}}
