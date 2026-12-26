@@ -11,7 +11,7 @@ function mountHero(settings){
  const title=root.querySelector('#hero-title'),sub=root.querySelector('#hero-sub'),eyebrow=root.querySelector('.eyebrow'),cta=root.querySelector('.btn');
  const media=slides.map((slide,i)=>{
   const path=slide.image_path||slide.imagePath||'lookbook/noir-street_01.webp';
-  const img=document.createElement('img');img.className='hero__media'+(i===0?' is-active':'');img.src=publicMedia(path);img.alt='CHHALA campaign';img.setAttribute('aria-hidden','true');img.loading=i===0?'eager':'lazy';img.fetchPriority=i===0?'high':'low';img.decoding='async';
+  const img=document.createElement('img');img.className='hero__media'+(i===0?' is-active':'');img.src=publicMedia(path);img.alt='CHHALA campaign';img.setAttribute('aria-hidden','true');img.loading=i===0?'eager':'lazy';
   img.addEventListener('error',()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src=publicMedia('lookbook/noir-street_01.webp');}else{img.style.display='none';}}, {once:false});
   root.prepend(img);return img;
  });
