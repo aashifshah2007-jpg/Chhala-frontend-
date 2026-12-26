@@ -2,7 +2,41 @@ import {config} from './js/config.js';import {esc} from './js/format.js';
 const $=id=>document.getElementById(id),API=(config.orders?.endpoint||'').replace(/\/+$/,''),c=config.admin||{};
 const createAdminClient=()=>c.supabaseUrl&&c.supabaseAnonKey?window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey):null;
 let sb=createAdminClient(),isHandlingAuthError=false,authPromise=null,overviewPromise=null,overviewLoaded=false;
+const DASHBOARD_CACHE_KEY='chhala_dashboard_cache_v1';
 const money=n=>'NPR '+Number(n||0).toLocaleString('en-NP'),statuses=['In process','Completed','Returned'],payments=['In process','Verified','Rejected'];let orders=[],filter='All',line=null,donut=null,tab='overview',productView='active';
+function warmBackend(){if(!API)return;try{void fetch(API+'/api/health',{cache:'no-store',mode:'no-cors',credentials:'omit'}).catch(()=>{})}catch{}}
+warmBackend();
+function readDashboardCache(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(DASHBOARD_CACHE_KEY)||'null');
+  const payload=saved?.payload&&typeof saved.payload==='object'?saved.payload:saved;
+  return payload&&typeof payload==='object'&&('todayRevenue'in payload||'totalOrders'in payload)?payload:null;
+ }catch{return null}
+}
+function writeDashboardCache(payload){
+ try{localStorage.setItem(DASHBOARD_CACHE_KEY,JSON.stringify({savedAt:Date.now(),payload}))}
+ catch(error){console.warn('CHHALA dashboard cache could not be saved:',error)}
+}
+function setKpiLoading(loading,failed=false){
+ document.querySelectorAll('#v-overview .kpi-card').forEach(card=>{
+  card.classList.toggle('is-loading',loading);
+  card.classList.toggle('is-ready',!loading);
+  card.setAttribute('aria-busy',String(loading));
+ });
+ if(failed){
+  ['today','week','month','topitem','ordercount'].forEach(id=>{const node=$(id);if(node)node.textContent='Unavailable'});
+ }
+}
+function paintDashboard(d){
+ if(!d||typeof d!=='object')throw new Error('The dashboard response was empty or invalid.');
+ $('today').textContent=money(d.todayRevenue);
+ $('week').textContent=money(d.weeklyRevenue);
+ $('month').textContent=money(d.monthlyRevenue);
+ $('topitem').textContent=d.topItemsLabels?.[0]||'No sales yet';
+ $('ordercount').textContent=Number(d.totalOrders??0).toLocaleString('en-NP');
+ orders=Array.isArray(d.orders)?d.orders:[];
+ drawCharts(d);drawOrders();setKpiLoading(false);
+}
 function note(t,bad=false){$('notice').textContent=t||'';$('notice').className='text-sm mb-4 '+(bad?'text-red-400':'text-emerald-300')}
 async function api(path,opt={}){
  if(isHandlingAuthError){const blocked=new Error('Admin authentication has been blocked. Sign in again.');blocked.authHandled=true;throw blocked}
@@ -50,6 +84,7 @@ async function api(path,opt={}){
  return d;
 }
 async function resetLocalSupabaseSession(){
+ try{localStorage.removeItem(DASHBOARD_CACHE_KEY)}catch(error){console.warn('CHHALA could not clear the dashboard cache:',error)}
  try{
   const projectRef=new URL(c.supabaseUrl).hostname.split('.')[0];
   localStorage.removeItem('sb-'+projectRef+'-auth-token');
@@ -120,8 +155,10 @@ $('logout').onclick=async()=>{
  }catch(error){
   console.warn('CHHALA local sign-out failed; clearing this browser session anyway:',error);
  }finally{
+  try{localStorage.removeItem(DASHBOARD_CACHE_KEY)}catch(error){console.warn('CHHALA could not clear the dashboard cache on logout:',error)}
   await resetLocalSupabaseSession();
   isHandlingAuthError=false;overviewLoaded=false;overviewPromise=null;authPromise=null;
+  setKpiLoading(true);
   showLoginMessage('Signed out.');
  }
 };$('refresh').onclick=()=>refresh();
@@ -149,15 +186,23 @@ async function overview(force=false){
  if(isHandlingAuthError)return false;
  if(overviewLoaded&&!force)return true;
  if(overviewPromise)return overviewPromise;
+ const cachedPayload=readDashboardCache();
+ if(cachedPayload&&!isHandlingAuthError)paintDashboard(cachedPayload);
+ else setKpiLoading(true);
  overviewPromise=(async()=>{
   try{
    const d=await api('/api/admin/dashboard');
    if(isHandlingAuthError)return false;
-   $('today').textContent=money(d.todayRevenue);$('week').textContent=money(d.weeklyRevenue);$('month').textContent=money(d.monthlyRevenue);$('topitem').textContent=d.topItemsLabels?.[0]||'—';$('ordercount').textContent=d.totalOrders||0;orders=d.orders||[];drawCharts(d);drawOrders();
+   paintDashboard(d);
+   writeDashboardCache(d);
    overviewLoaded=true;
    return true;
   }catch(e){
-   if(!e.authHandled)note(e.message,true);
+   if(!e.authHandled){
+    if(cachedPayload)console.warn('CHHALA dashboard refresh failed; keeping the cached overview visible:',e.message);
+    else note(e.message,true);
+   }
+   if(!cachedPayload&&!isHandlingAuthError)setKpiLoading(false,true);
    return false;
   }
  })().finally(()=>{overviewPromise=null});
