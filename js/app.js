@@ -10,6 +10,9 @@ import { submitOrder } from './order-service.js';
 import { getApprovedReviews, submitReview, reviewListHTML } from './reviews.js';
 import { loadPublicCatalogue, loadPublicStorefront } from './catalogue.js';
 const $=s=>document.querySelector(s), money=makeMoney(config.currency);
+const API_BASE=String(config.orders?.endpoint||'').replace(/\\/+$/,'');
+if(API_BASE){try{void fetch(API_BASE+'/api/health',{cache:'no-store',mode:'no-cors',credentials:'omit'}).catch(()=>{})}catch{}}
+
 let storage=null; try{storage=window.localStorage;}catch{}
 const cart=createCart({catalog:products,storage}), state={category:'All',sort:'featured',query:''};
 let toastTimer,lastFocus=null,catalogReady=false;
@@ -45,7 +48,7 @@ function applyStorefront(settings){
 function publicMediaUrl(path){const base=String(config.supabaseUrl||'').replace(/\/+$/,'');return base+'/storage/v1/object/public/product-images/'+String(path||'').replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');}
 renderChips();renderGrid();
 Promise.all([loadPublicCatalogue(),loadPublicStorefront()]).then(([catalogue,storefront])=>{
- const liveProducts=(catalogue||[]).map(remote=>({id:String(remote.id),name:String(remote.name||''),category:String(remote.category||'Other'),price:remote.price===null||remote.price===undefined?null:Number(remote.price),compareAt:null,tone:'#d9d2c5',images:(remote.images||[]).map(image=>typeof image==='string'?image:image.url).filter(Boolean),videos:Array.isArray(remote.videos)?remote.videos:[],sizes:Array.isArray(remote.sizes)?remote.sizes:[],colors:Array.isArray(remote.colors)?remote.colors:[],description:String(remote.description||''),stockQty:Number(remote.stock_qty)}));
+ const liveProducts=(catalogue||[]).map(remote=>({id:String(remote.id),name:String(remote.name||''),category:String(remote.category||'Other'),price:remote.price===null||remote.price===undefined?null:Number(remote.price),compareAt:null,tone:'#d9d2c5',images:(remote.images||[]).map(image=>typeof image==='string'?image:image.url).filter(Boolean),videos:Array.isArray(remote.videos)?remote.videos:[],sizes:Array.isArray(remote.sizes)?remote.sizes:[],colors:Array.isArray(remote.colors)?remote.colors:[],description:String(remote.description||''),stockQty:Number(remote.stock_qty),badge:['ICON','NEW'].includes(String(remote.badge||'').toUpperCase())?String(remote.badge).toUpperCase():'',modelUrl:remote.model_url||remote.modelUrl||remote.glb_url||''}));
  products.splice(0,products.length,...liveProducts);cart.syncCatalog(products);catalogReady=true;renderChips();renderGrid();applyStorefront(storefront.settings);openRequestedProduct();
 }).catch(error=>{catalogReady=false;cart.syncCatalog([]);$('#grid').innerHTML='<li class="catalog-error">The live catalogue is temporarily unavailable. Please refresh in a moment.</li>';$('#count').textContent='Could not connect to the store database.';console.error('Supabase storefront load failed:',error);});
 cart.subscribe(()=>{header.setCount(cart.count());if($('#cart-dialog').open)renderCart();});
