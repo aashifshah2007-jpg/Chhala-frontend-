@@ -43,6 +43,12 @@ function paintDashboard(d){
  drawCharts(d);drawOrders();setKpiLoading(false);
 }
 function note(t,bad=false){$('notice').textContent=t||'';$('notice').className='text-sm mb-4 '+(bad?'text-red-400':'text-emerald-300')}
+function beginAdminLoading(sectionId){
+ const overlay=$('admin-loading'),section=sectionId?$(sectionId):null;
+ let visible=false;
+ const timer=window.setTimeout(()=>{visible=true;overlay?.classList.add('is-visible');overlay?.setAttribute('aria-hidden','false');section?.setAttribute('aria-busy','true')},90);
+ return ()=>{window.clearTimeout(timer);if(visible){overlay?.classList.remove('is-visible');overlay?.setAttribute('aria-hidden','true');section?.removeAttribute('aria-busy')}};
+}
 async function api(path,opt={}){
  if(isHandlingAuthError){const blocked=new Error('Admin authentication has been blocked. Sign in again.');blocked.authHandled=true;throw blocked}
  if(!sb)throw Error('Supabase admin client is not configured.');
@@ -183,21 +189,16 @@ async function refresh(){
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['overview','orders','sales','products','inventory','reviews'].forEach(x=>$('v-'+x).classList.toggle('hidden',x!==tab));loadTab(tab)};
 async function loadTab(t){
  if(isHandlingAuthError)return;
- const needsLoader=['products','inventory','reviews'].includes(t);
- const overlay=$('admin-loading'),section=$('v-'+t);
- let loaderShown=false,timer=null;
- if(needsLoader&&overlay){timer=window.setTimeout(()=>{loaderShown=true;overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');section?.setAttribute('aria-busy','true')},110)}
+ const stopLoading=beginAdminLoading('v-'+t);
  try{
-  if(t==='orders'){drawOrders();return}
+  if(t==='overview'){await overview(true);return}
+  if(t==='orders'){await overview(true);if(!isHandlingAuthError)drawOrders();return}
   if(t==='sales')await sales();
   if(t==='products')await products();
   if(t==='inventory')await inventory();
   if(t==='reviews')await reviews();
  }catch(e){if(!e.authHandled)note(e.message,true)}
- finally{
-  if(timer)window.clearTimeout(timer);
-  if(loaderShown&&overlay){overlay.classList.remove('is-visible');overlay.setAttribute('aria-hidden','true');section?.removeAttribute('aria-busy')}
- }
+ finally{stopLoading()}
 }
 async function overview(force=false){
  if(isHandlingAuthError)return false;
@@ -206,6 +207,7 @@ async function overview(force=false){
  const cachedPayload=readDashboardCache();
  if(cachedPayload&&!isHandlingAuthError)paintDashboard(cachedPayload);
  else setKpiLoading(true);
+ const stopLoading=cachedPayload?()=>{}:beginAdminLoading('v-overview');
  overviewPromise=(async()=>{
   try{
    const d=await api('/api/admin/dashboard');
@@ -221,7 +223,7 @@ async function overview(force=false){
    }
    if(!cachedPayload&&!isHandlingAuthError)setKpiLoading(false,true);
    return false;
-  }
+  }finally{stopLoading()}
  })().finally(()=>{overviewPromise=null});
  return overviewPromise;
 }

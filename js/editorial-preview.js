@@ -3,6 +3,9 @@
   if (!canPreview.matches) return;
   const content = {
     lookbook: { image: 'https://ucwcmdzqzslmftgbqovj.supabase.co/storage/v1/object/public/product-images/lookbook/noir-street_01.webp', title: 'A Study in Form', caption: 'CAMPAIGN NOTES · THE CHHALA LOOKBOOK' },
+    bags: { image: 'https://ucwcmdzqzslmftgbqovj.supabase.co/storage/v1/object/public/product-images/bags/amore_01.webp', title: 'Everyday Icons', caption: 'LEATHER BAGS · THE CHHALA EDIT' },
+    jackets: { image: 'https://ucwcmdzqzslmftgbqovj.supabase.co/storage/v1/object/public/product-images/jackets/bomber_01.webp', title: 'Form with Attitude', caption: 'LEATHER JACKETS · THE CHHALA EDIT' },
+    gloves: { image: 'https://ucwcmdzqzslmftgbqovj.supabase.co/storage/v1/object/public/product-images/gloves/second-skin_02.webp', title: 'Made to Move', caption: 'LEATHER GLOVES · THE CHHALA EDIT' },
     craft: { image: 'https://ucwcmdzqzslmftgbqovj.supabase.co/storage/v1/object/public/product-images/gloves/second-skin_04.webp', title: 'The Art of Making', caption: 'MATERIAL, DETAIL & INTENTION' }
   };
   const card = document.createElement('aside');
