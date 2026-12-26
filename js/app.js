@@ -10,7 +10,7 @@ import { submitOrder } from './order-service.js';
 import { getApprovedReviews, submitReview, reviewListHTML } from './reviews.js';
 import { loadPublicCatalogue, loadPublicStorefront } from './catalogue.js';
 const $=s=>document.querySelector(s), money=makeMoney(config.currency);
-const API_BASE=String(config.orders?.endpoint||'').replace(/\\/+$/,'');
+const API_BASE=(()=>{let value=String(config.orders?.endpoint||'');while(value.endsWith('/'))value=value.slice(0,-1);return value})();
 if(API_BASE){try{void fetch(API_BASE+'/api/health',{cache:'no-store',mode:'no-cors',credentials:'omit'}).catch(()=>{})}catch{}}
 
 let storage=null; try{storage=window.localStorage;}catch{}
