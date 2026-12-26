@@ -39,7 +39,7 @@ function applyStorefront(settings){
  const eyebrow=$('.hero .eyebrow'),cta=$('.hero .btn');
  if(eyebrow&&hero.eyebrow)eyebrow.textContent=hero.eyebrow;
  if(cta){cta.textContent=hero.button_label||'Explore collection';cta.href=hero.button_url||'#catalog';}
- const editorialRoot=$('.editorial-split');
+ const editorialRoot=$('.studio-note')||$('.editorial-split');
  if(editorialRoot){const h=editorialRoot.querySelector('h2'),p=editorialRoot.querySelector('p:not(.editorial-kicker)'),img=editorialRoot.querySelector('img'),link=editorialRoot.querySelector('a');if(h&&editorial.title)h.textContent=editorial.title;if(p&&editorial.body)p.textContent=editorial.body;if(img&&editorial.image_path)img.src=publicMediaUrl(editorial.image_path);if(link){link.textContent=editorial.link_label||'Our story';link.href=editorial.link_url||'about.html';}}
  const contactRoot=$('#contact');if(contactRoot){const h=contactRoot.querySelector('h2'),p=contactRoot.querySelector('p:not(.eyebrow)');if(h&&contact.title)h.textContent=contact.title;if(p&&contact.body)p.textContent=contact.body;}
  const wa=$('#contact-whatsapp'),em=$('#contact-email'),digits=String(store.phone||'').replace(/\D/g,'');if(wa){wa.hidden=!digits;if(digits)wa.href='https://wa.me/'+digits;}if(em){em.hidden=!store.email;if(store.email)em.href='mailto:'+store.email;}
