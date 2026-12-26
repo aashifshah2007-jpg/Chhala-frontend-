@@ -1,7 +1,7 @@
 import {config} from './js/config.js';import {esc} from './js/format.js';
 const $=id=>document.getElementById(id),API=(config.orders?.endpoint||'').replace(/\/+$/,''),c=config.admin||{};
 const createAdminClient=()=>c.supabaseUrl&&c.supabaseAnonKey?window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey):null;
-let sb=createAdminClient(),isHandlingAuthError=false,authPromise=null,overviewPromise=null,overviewLoaded=false;
+let sb=createAdminClient(),isHandlingAuthError=false,authPromise=null,overviewPromise=null,overviewLoaded=false,dashboardCacheUserId=null;
 const DASHBOARD_CACHE_KEY='chhala_dashboard_cache_v1';
 const money=n=>'NPR '+Number(n||0).toLocaleString('en-NP'),statuses=['In process','Completed','Returned'],payments=['In process','Verified','Rejected'];let orders=[],filter='All',line=null,donut=null,tab='overview',productView='active';
 function warmBackend(){if(!API)return;try{void fetch(API+'/api/health',{cache:'no-store',mode:'no-cors',credentials:'omit'}).catch(()=>{})}catch{}}
@@ -9,15 +9,17 @@ warmBackend();
 function readDashboardCache(){
  try{
   const saved=JSON.parse(localStorage.getItem(DASHBOARD_CACHE_KEY)||'null');
-  const payload=saved?.payload&&typeof saved.payload==='object'?saved.payload:saved;
+  if(!dashboardCacheUserId||saved?.userId!==dashboardCacheUserId)return null;
+  const payload=saved?.payload;
   return payload&&typeof payload==='object'&&('todayRevenue'in payload||'totalOrders'in payload)?payload:null;
  }catch{return null}
 }
 function writeDashboardCache(payload){
  try{
+  if(!dashboardCacheUserId)return;
   // Do not persist customer names, phone numbers, addresses or order records in browser storage.
   const {orders:privateOrders,...safePayload}=payload||{};
-  localStorage.setItem(DASHBOARD_CACHE_KEY,JSON.stringify({savedAt:Date.now(),payload:safePayload}));
+  localStorage.setItem(DASHBOARD_CACHE_KEY,JSON.stringify({userId:dashboardCacheUserId,savedAt:Date.now(),payload:safePayload}));
  }catch(error){console.warn('CHHALA dashboard cache could not be saved:',error)}
 }
 function setKpiLoading(loading,failed=false){
@@ -87,6 +89,7 @@ async function api(path,opt={}){
  return d;
 }
 async function resetLocalSupabaseSession(){
+ dashboardCacheUserId=null;
  try{localStorage.removeItem(DASHBOARD_CACHE_KEY)}catch(error){console.warn('CHHALA could not clear the dashboard cache:',error)}
  try{
   const projectRef=new URL(c.supabaseUrl).hostname.split('.')[0];
@@ -113,6 +116,8 @@ async function handleAuthFailure(status,code,message){
   showLoginMessage('Your admin session is no longer valid. Sign in again.');
   return;
  }
+ dashboardCacheUserId=null;
+ try{localStorage.removeItem(DASHBOARD_CACHE_KEY)}catch(error){console.warn('CHHALA could not clear the dashboard cache after access denial:',error)}
  const detail=code==='ADMIN_NOT_ALLOWED'
   ?'Access denied: this signed-in account is not listed in public.admins.'
   :'Access denied by the CHHALA backend. No automatic logout or retry was attempted.';
@@ -130,6 +135,7 @@ async function auth(){
     return;
    }
    const session=data?.session||null;
+   dashboardCacheUserId=session?.user?.id||null;
    $('login-view').classList.toggle('hidden',!!session);
    $('dashboard-view').classList.toggle('hidden',!session);
    if(session)await overview();
@@ -145,7 +151,7 @@ $('login-form').onsubmit=async e=>{
  try{
   const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});
   if(error){$('login-error').textContent=error.message;return}
-  isHandlingAuthError=false;overviewLoaded=false;overviewPromise=null;authPromise=null;
+  isHandlingAuthError=false;overviewLoaded=false;overviewPromise=null;authPromise=null;dashboardCacheUserId=null;
   $('password').value='';$('login-error').textContent='';
   await auth();
  }catch(error){$('login-error').textContent=error.message||'Could not sign in.'}
