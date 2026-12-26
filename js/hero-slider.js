@@ -5,6 +5,7 @@ function publicMedia(path){
 }
 function mountHero(settings){
  if(!root)return;
+ if(root.dataset.categoryHome==='true')return;
  const hero=settings?.hero||{};
  const slides=Array.isArray(hero.slides)&&hero.slides.length?hero.slides:[hero];
  root.querySelectorAll('.hero__media,.hero__controls').forEach(node=>node.remove());
