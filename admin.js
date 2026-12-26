@@ -1,21 +1,174 @@
 import {config} from './js/config.js';import {esc} from './js/format.js';
-const $=id=>document.getElementById(id),API=(config.orders?.endpoint||'').replace(/\/+$/,''),c=config.admin||{},sb=c.supabaseUrl&&c.supabaseAnonKey?window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey):null;
+const $=id=>document.getElementById(id),API=(config.orders?.endpoint||'').replace(/\/+$/,''),c=config.admin||{};
+const createAdminClient=()=>c.supabaseUrl&&c.supabaseAnonKey?window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey):null;
+let sb=createAdminClient(),isHandlingAuthError=false,authPromise=null,overviewPromise=null,overviewLoaded=false;
 const money=n=>'NPR '+Number(n||0).toLocaleString('en-NP'),statuses=['In process','Completed','Returned'],payments=['In process','Verified','Rejected'];let orders=[],filter='All',line=null,donut=null,tab='overview',productView='active';
 function note(t,bad=false){$('notice').textContent=t||'';$('notice').className='text-sm mb-4 '+(bad?'text-red-400':'text-emerald-300')}
-async function api(path,opt={}){const {data}=await sb.auth.getSession(),t=data?.session?.access_token;if(!t)throw Error('Session expired. Sign in again.');if(!API)throw Error('Backend URL is missing in js/config.js (orders.endpoint).');const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),90000);let r;try{r=await fetch(API+path,{...opt,signal:controller.signal,headers:{Accept:'application/json',...(opt.body?{'Content-Type':'application/json'}:{}),Authorization:'Bearer '+t}})}catch(error){console.error('CHHALA admin network request failed:',path,error);let health='unavailable';try{const check=await fetch(API+'/health',{method:'GET',cache:'no-store',signal:AbortSignal.timeout(15000)});health=check.ok?'reachable':'responding with HTTP '+check.status}catch(healthError){health='unreachable ('+(healthError.name==='TimeoutError'?'health check timed out':'network/DNS/TLS failure')+')'}if(error.name==='AbortError')throw Error('The CHHALA backend did not answer within 90 seconds. Render may be starting or the latest deployment may have failed. Health check: '+health+'.');throw Error('Cannot connect to CHHALA backend. Health check: '+health+'. If it is reachable, check that Render CORS allows https://chhala-org.netlify.app (and the previous storefront domain). If unreachable, check the Render service status and latest deploy logs.');}finally{clearTimeout(timeout)}let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.message||'Request failed ('+r.status+')');return d}
-async function auth(){if(!sb){$('login-error').textContent='Configure Supabase in js/config.js';return}const {data:{session}}=await sb.auth.getSession();$('login-view').classList.toggle('hidden',!!session);$('dashboard-view').classList.toggle('hidden',!session);if(session)await overview()}
-$('login-form').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){$('login-error').textContent=error.message;return}$('password').value='';await auth()};
-$('logout').onclick=async()=>{await sb.auth.signOut();await auth()};$('refresh').onclick=()=>refresh();
-async function refresh(){try{await overview();if(tab!=='overview')await loadTab(tab);note('Updated.')}catch(e){note(e.message,true)}}
+async function api(path,opt={}){
+ if(isHandlingAuthError){const blocked=new Error('Admin authentication has been blocked. Sign in again.');blocked.authHandled=true;throw blocked}
+ if(!sb)throw Error('Supabase admin client is not configured.');
+ const {data,error:sessionError}=await sb.auth.getSession(),token=data?.session?.access_token;
+ if(sessionError||!token){
+  const error=new Error('Your admin session is missing or expired. Please sign in again.');
+  error.status=401;error.authHandled=true;
+  await handleAuthFailure(401,'SESSION_INVALID',error.message);
+  throw error;
+ }
+ if(!API)throw Error('Backend URL is missing in js/config.js (orders.endpoint).');
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),90000);
+ const headers=new Headers(opt.headers||{});
+ headers.set('Accept','application/json');
+ if(opt.body&&!headers.has('Content-Type'))headers.set('Content-Type','application/json');
+ headers.set('Authorization','Bearer '+token);
+ let r;
+ try{
+  r=await fetch(API+path,{...opt,signal:controller.signal,headers});
+ }catch(error){
+  console.error('CHHALA admin network request failed:',path,error);
+  let health='unavailable';
+  try{
+   const check=await fetch(API+'/health',{method:'GET',cache:'no-store',signal:AbortSignal.timeout(15000)});
+   health=check.ok?'reachable':'responding with HTTP '+check.status;
+  }catch(healthError){
+   health='unreachable ('+(healthError.name==='TimeoutError'?'health check timed out':'network/DNS/TLS failure')+')';
+  }
+  if(error.name==='AbortError')throw Error('The CHHALA backend did not answer within 90 seconds. Render may be starting or the latest deployment may have failed. Health check: '+health+'.');
+  throw Error('Cannot connect to CHHALA backend. Health check: '+health+'. If it is reachable, check that Render CORS allows https://chhala-org.netlify.app (and the previous storefront domain). If unreachable, check the Render service status and latest deploy logs.');
+ }finally{
+  clearTimeout(timeout);
+ }
+ let d={};try{d=await r.json()}catch{}
+ if(!r.ok){
+  const requestError=new Error(d.message||'Request failed ('+r.status+')');
+  requestError.status=r.status;requestError.code=d.code||null;
+  if(r.status===401||r.status===403){
+   requestError.authHandled=true;
+   await handleAuthFailure(r.status,requestError.code,requestError.message);
+  }
+  throw requestError;
+ }
+ return d;
+}
+async function resetLocalSupabaseSession(){
+ try{
+  const projectRef=new URL(c.supabaseUrl).hostname.split('.')[0];
+  localStorage.removeItem('sb-'+projectRef+'-auth-token');
+ }catch(error){
+  console.warn('CHHALA could not clear the local Supabase session storage:',error);
+ }
+ try{if(sb?.auth?.stopAutoRefresh)await sb.auth.stopAutoRefresh()}catch(error){
+  console.warn('CHHALA could not stop the old auth refresh timer:',error);
+ }
+ sb=createAdminClient();
+}
+function showLoginMessage(message){
+ $('dashboard-view').classList.add('hidden');
+ $('login-view').classList.remove('hidden');
+ $('login-error').textContent=message||'';
+}
+async function handleAuthFailure(status,code,message){
+ if(isHandlingAuthError)return;
+ isHandlingAuthError=true;
+ overviewLoaded=false;
+ if(status===401){
+  await resetLocalSupabaseSession();
+  showLoginMessage('Your admin session is no longer valid. Sign in again.');
+  return;
+ }
+ const detail=code==='ADMIN_NOT_ALLOWED'
+  ?'Access denied: this signed-in account is not listed in public.admins.'
+  :'Access denied by the CHHALA backend. No automatic logout or retry was attempted.';
+ showLoginMessage(detail);
+}
+async function auth(){
+ if(!sb){showLoginMessage('Configure Supabase in js/config.js');return}
+ if(isHandlingAuthError)return;
+ if(authPromise)return authPromise;
+ authPromise=(async()=>{
+  try{
+   const {data,error}=await sb.auth.getSession();
+   if(error){
+    await handleAuthFailure(401,'SESSION_INVALID',error.message);
+    return;
+   }
+   const session=data?.session||null;
+   $('login-view').classList.toggle('hidden',!!session);
+   $('dashboard-view').classList.toggle('hidden',!session);
+   if(session)await overview();
+  }catch(error){
+   if(!error.authHandled)note(error.message||'Could not initialize admin authentication.',true);
+  }
+ })().finally(()=>{authPromise=null});
+ return authPromise;
+}
+$('login-form').onsubmit=async e=>{
+ e.preventDefault();
+ if(!sb){$('login-error').textContent='Configure Supabase in js/config.js';return}
+ try{
+  const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});
+  if(error){$('login-error').textContent=error.message;return}
+  isHandlingAuthError=false;overviewLoaded=false;overviewPromise=null;authPromise=null;
+  $('password').value='';$('login-error').textContent='';
+  await auth();
+ }catch(error){$('login-error').textContent=error.message||'Could not sign in.'}
+};
+$('logout').onclick=async()=>{
+ const client=sb;
+ try{
+  const {error}=await client.auth.signOut({scope:'local'});
+  if(error)console.warn('CHHALA local sign-out returned an error; clearing this browser session anyway:',error.message);
+ }catch(error){
+  console.warn('CHHALA local sign-out failed; clearing this browser session anyway:',error);
+ }finally{
+  await resetLocalSupabaseSession();
+  isHandlingAuthError=false;overviewLoaded=false;overviewPromise=null;authPromise=null;
+  showLoginMessage('Signed out.');
+ }
+};$('refresh').onclick=()=>refresh();
+async function refresh(){
+ if(isHandlingAuthError)return;
+ try{
+  const updated=await overview(true);
+  if(!updated||isHandlingAuthError)return;
+  if(tab!=='overview')await loadTab(tab);
+  if(!isHandlingAuthError)note('Updated.');
+ }catch(e){if(!e.authHandled)note(e.message,true)}
+}
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['overview','orders','sales','products','inventory','reviews'].forEach(x=>$('v-'+x).classList.toggle('hidden',x!==tab));loadTab(tab)};
-async function loadTab(t){try{if(t==='orders'){drawOrders();return}if(t==='sales')await sales();if(t==='products')await products();if(t==='inventory')await inventory();if(t==='reviews')await reviews()}catch(e){note(e.message,true)}}
-async function overview(){try{const d=await api('/api/admin/dashboard');$('today').textContent=money(d.todayRevenue);$('week').textContent=money(d.weeklyRevenue);$('month').textContent=money(d.monthlyRevenue);$('topitem').textContent=d.topItemsLabels?.[0]||'—';$('ordercount').textContent=d.totalOrders||0;orders=d.orders||[];drawCharts(d);drawOrders()}catch(e){if(/admin access|authorised/i.test(e.message)){await sb.auth.signOut();await auth();$('login-error').textContent='Not authorised: check your public.admins row.';return}throw e}}
+async function loadTab(t){
+ if(isHandlingAuthError)return;
+ try{
+  if(t==='orders'){drawOrders();return}
+  if(t==='sales')await sales();
+  if(t==='products')await products();
+  if(t==='inventory')await inventory();
+  if(t==='reviews')await reviews();
+ }catch(e){if(!e.authHandled)note(e.message,true)}
+}
+async function overview(force=false){
+ if(isHandlingAuthError)return false;
+ if(overviewLoaded&&!force)return true;
+ if(overviewPromise)return overviewPromise;
+ overviewPromise=(async()=>{
+  try{
+   const d=await api('/api/admin/dashboard');
+   if(isHandlingAuthError)return false;
+   $('today').textContent=money(d.todayRevenue);$('week').textContent=money(d.weeklyRevenue);$('month').textContent=money(d.monthlyRevenue);$('topitem').textContent=d.topItemsLabels?.[0]||'—';$('ordercount').textContent=d.totalOrders||0;orders=d.orders||[];drawCharts(d);drawOrders();
+   overviewLoaded=true;
+   return true;
+  }catch(e){
+   if(!e.authHandled)note(e.message,true);
+   return false;
+  }
+ })().finally(()=>{overviewPromise=null});
+ return overviewPromise;
+}
 function drawCharts(d){if(line)line.destroy();line=new Chart($('chart'),{type:'line',data:{labels:d.dates||[],datasets:[{data:d.dailyRevenue||[],borderColor:'#b69a72',backgroundColor:'rgba(182,154,114,.12)',fill:true,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#a69b8c',maxTicksLimit:8}},y:{beginAtZero:true,ticks:{color:'#a69b8c'}}}}});if(donut)donut.destroy();donut=new Chart($('donut'),{type:'doughnut',data:{labels:d.topItemsLabels||[],datasets:[{data:d.topItemsData||[],backgroundColor:['#b69a72','#88745a','#d7c5a9','#655746','#a18c70']}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});$('toplist').innerHTML=(d.topItemsLabels||[]).map((x,i)=>'<li class="flex justify-between"><span>'+esc(x)+'</span><b>'+esc(d.topItemsData[i])+'</b></li>').join('')||'<li class="muted">No sales yet.</li>'}
 function drawFilters(){const n=Object.fromEntries(statuses.map(s=>[s,orders.filter(o=>o.order_status===s).length]));$('filters').innerHTML=[['All',orders.length],...statuses.map(s=>[s,n[s]])].map(x=>'<button class="btn '+(filter===x[0]?'active':'')+'" data-filter="'+esc(x[0])+'">'+esc(x[0])+' '+x[1]+'</button>').join('')}
 $('filters').onclick=e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;drawFilters();drawOrders()}};$('search').oninput=drawOrders;
 function orderItemsMarkup(items){return (items||[]).map(i=>'<a href="./?product='+encodeURIComponent(i.id||'')+'" target="_blank" rel="noopener noreferrer" class="order-item-link flex items-center gap-2 min-w-48 py-1">'+(i.image?'<img src="'+esc(i.image)+'" alt="'+esc(i.name)+'" loading="lazy" class="order-item-thumb" onerror="this.hidden=true">':'<span class="order-item-thumb order-item-placeholder" aria-hidden="true">CH</span>')+'<span><b class="font-medium">'+esc(i.qty)+' × '+esc(i.name)+'</b>'+(i.size?'<span class="block muted text-xs">Size: '+esc(i.size)+'</span>':'')+(i.color?'<span class="block muted text-xs">Colour: '+esc(i.color)+'</span>':'')+'</span></a>').join('')||'<span class="muted">No item details</span>'}
 function drawOrders(){drawFilters();const q=$('search').value.toLowerCase(),list=orders.filter(o=>(filter==='All'||o.order_status===filter)&&(!q||[o.id,o.customer_name,o.phone_number,o.city].some(v=>String(v||'').toLowerCase().includes(q))));$('orders-count').textContent='('+list.length+')';$('orders').innerHTML=list.map(o=>'<tr class="border-t border-brand-line align-top"><td class="p-3 font-mono text-xs">'+esc(o.id)+'<div class="muted">'+esc(new Date(o.created_at).toLocaleString())+'</div></td><td class="p-3"><b>'+esc(o.customer_name)+'</b><div class="muted text-xs">'+esc(o.phone_number)+' · '+esc(o.city)+'</div><div class="muted text-xs">'+esc(o.address)+'</div></td><td class="p-3 text-xs">'+orderItemsMarkup(o.items)+'</td><td class="p-3">'+money(o.total_amount)+'</td><td class="p-3"><div class="muted">'+esc(o.payment_method)+'</div><select class="field mt-1" data-order="'+esc(o.id)+'" data-field="payment">'+payments.map(s=>'<option '+(s===o.payment_status?'selected':'')+'>'+s+'</option>').join('')+'</select></td><td class="p-3"><select class="field" data-order="'+esc(o.id)+'" data-field="status">'+statuses.map(s=>'<option '+(s===o.order_status?'selected':'')+'>'+s+'</option>').join('')+'</select></td><td class="p-3">'+(o.screenshot_signed_url?'<button class="btn" data-proof="'+esc(o.screenshot_signed_url)+'">View</button>':'—')+'</td></tr>').join('')||'<tr><td colspan="7" class="p-5 text-center muted">No matching orders.</td></tr>'}
-$('orders').onchange=async e=>{const x=e.target.closest('[data-order]');if(!x)return;try{const pay=x.dataset.field==='payment';await api('/api/admin/orders/'+encodeURIComponent(x.dataset.order)+'/'+(pay?'payment':'status'),{method:'PATCH',body:JSON.stringify(pay?{paymentStatus:x.value}:{orderStatus:x.value})});await overview();note('Order updated.')}catch(err){note(err.message,true);await overview()}};
+$('orders').onchange=async e=>{const x=e.target.closest('[data-order]');if(!x)return;try{const pay=x.dataset.field==='payment';await api('/api/admin/orders/'+encodeURIComponent(x.dataset.order)+'/'+(pay?'payment':'status'),{method:'PATCH',body:JSON.stringify(pay?{paymentStatus:x.value}:{orderStatus:x.value})});await overview(true);note('Order updated.')}catch(err){note(err.message,true);await overview(true)}};
 $('orders').onclick=e=>{const b=e.target.closest('[data-proof]');if(b){$('proof').src=b.dataset.proof;$('modal').classList.remove('hidden');$('modal').classList.add('flex')}};$('close').onclick=()=>{$('modal').classList.add('hidden');$('modal').classList.remove('flex');$('proof').src=''};
 async function sales(){const d=await api('/api/admin/sales?period='+$('period').value);$('sales-total').textContent=money(d.totalRevenue);$('tracked').textContent=d.productsTracked||0;$('range').textContent=d.from+' — '+d.to;rank('earning-top',d.topEarning);rank('earning-low',d.leastEarning)}
 function rank(id,arr){$(id).innerHTML=(arr||[]).map((p,i)=>'<div class="flex items-center gap-3 py-3 border-b border-brand-line">'+(p.image?'<img src="'+esc(p.image)+'" class="w-14 h-14 rounded object-cover" alt="">':'')+'<div class="flex-1"><b>'+esc(p.name)+'</b><div class="muted text-xs">'+esc(p.unitsSold)+' units · '+esc(p.orderCount)+' orders</div></div><b>'+money(p.revenue)+'</b></div>').join('')||'<p class="muted">No sales in this period.</p>'}
