@@ -218,7 +218,23 @@ function orderItemsMarkup(items){return (items||[]).map(i=>'<a href="./?product=
 function drawOrders(){drawFilters();const q=$('search').value.toLowerCase(),list=orders.filter(o=>(filter==='All'||o.order_status===filter)&&(!q||[o.id,o.customer_name,o.phone_number,o.city].some(v=>String(v||'').toLowerCase().includes(q))));$('orders-count').textContent='('+list.length+')';$('orders').innerHTML=list.map(o=>'<tr class="border-t border-brand-line align-top"><td class="p-3 font-mono text-xs">'+esc(o.id)+'<div class="muted">'+esc(new Date(o.created_at).toLocaleString())+'</div></td><td class="p-3"><b>'+esc(o.customer_name)+'</b><div class="muted text-xs">'+esc(o.phone_number)+' · '+esc(o.city)+'</div><div class="muted text-xs">'+esc(o.address)+'</div></td><td class="p-3 text-xs">'+orderItemsMarkup(o.items)+'</td><td class="p-3">'+money(o.total_amount)+'</td><td class="p-3"><div class="muted">'+esc(o.payment_method)+'</div><select class="field mt-1" data-order="'+esc(o.id)+'" data-field="payment">'+payments.map(s=>'<option '+(s===o.payment_status?'selected':'')+'>'+s+'</option>').join('')+'</select></td><td class="p-3"><select class="field" data-order="'+esc(o.id)+'" data-field="status">'+statuses.map(s=>'<option '+(s===o.order_status?'selected':'')+'>'+s+'</option>').join('')+'</select></td><td class="p-3">'+(o.screenshot_signed_url?'<button class="btn" data-proof="'+esc(o.screenshot_signed_url)+'">View</button>':'—')+'</td></tr>').join('')||'<tr><td colspan="7" class="p-5 text-center muted">No matching orders.</td></tr>'}
 $('orders').onchange=async e=>{const x=e.target.closest('[data-order]');if(!x)return;try{const pay=x.dataset.field==='payment';await api('/api/admin/orders/'+encodeURIComponent(x.dataset.order)+'/'+(pay?'payment':'status'),{method:'PATCH',body:JSON.stringify(pay?{paymentStatus:x.value}:{orderStatus:x.value})});await overview(true);note('Order updated.')}catch(err){note(err.message,true);await overview(true)}};
 $('orders').onclick=e=>{const b=e.target.closest('[data-proof]');if(b){$('proof').src=b.dataset.proof;$('modal').classList.remove('hidden');$('modal').classList.add('flex')}};$('close').onclick=()=>{$('modal').classList.add('hidden');$('modal').classList.remove('flex');$('proof').src=''};
-async function sales(){const d=await api('/api/admin/sales?period='+$('period').value);$('sales-total').textContent=money(d.totalRevenue);$('tracked').textContent=d.productsTracked||0;$('range').textContent=d.from+' — '+d.to;rank('earning-top',d.topEarning);rank('earning-low',d.leastEarning)}
+function setSalesKpiLoading(loading){
+ document.querySelectorAll('#v-sales .kpi-card').forEach(card=>{
+  card.classList.toggle('is-loading',loading);
+  card.classList.toggle('is-ready',!loading);
+  card.setAttribute('aria-busy',String(loading));
+ });
+}
+async function sales(){
+ setSalesKpiLoading(true);
+ try{
+  const d=await api('/api/admin/sales?period='+$('period').value);
+  $('sales-total').textContent=money(d.totalRevenue);
+  $('tracked').textContent=Number(d.productsTracked??0).toLocaleString('en-NP');
+  $('range').textContent=d.from+' — '+d.to;
+  rank('earning-top',d.topEarning);rank('earning-low',d.leastEarning);
+ }finally{setSalesKpiLoading(false)}
+}
 function rank(id,arr){$(id).innerHTML=(arr||[]).map((p,i)=>'<div class="flex items-center gap-3 py-3 border-b border-brand-line">'+(p.image?'<img src="'+esc(p.image)+'" class="w-14 h-14 rounded object-cover" alt="">':'')+'<div class="flex-1"><b>'+esc(p.name)+'</b><div class="muted text-xs">'+esc(p.unitsSold)+' units · '+esc(p.orderCount)+' orders</div></div><b>'+money(p.revenue)+'</b></div>').join('')||'<p class="muted">No sales in this period.</p>'}
 $('period').onchange=()=>sales().catch(e=>note(e.message,true));
 function parseColourText(value){const parts=String(value||'').split(',').map(part=>part.trim()).filter(Boolean);const colours=parts.map(part=>{const [name,hex]=part.split(':');return{name:(name||'').trim(),hex:(hex||'').trim()}});if(colours.some(c=>!c.name||c.name.length>30||!/^#[0-9a-fA-F]{6}$/.test(c.hex)))throw Error('Use colour format Name:#RRGGBB, for example Black:#171717.');return colours}
