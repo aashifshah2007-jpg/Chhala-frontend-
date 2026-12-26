@@ -183,6 +183,10 @@ async function refresh(){
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['overview','orders','sales','products','inventory','reviews'].forEach(x=>$('v-'+x).classList.toggle('hidden',x!==tab));loadTab(tab)};
 async function loadTab(t){
  if(isHandlingAuthError)return;
+ const needsLoader=['products','inventory','reviews'].includes(t);
+ const overlay=$('admin-loading'),section=$('v-'+t);
+ let loaderShown=false,timer=null;
+ if(needsLoader&&overlay){timer=window.setTimeout(()=>{loaderShown=true;overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');section?.setAttribute('aria-busy','true')},110)}
  try{
   if(t==='orders'){drawOrders();return}
   if(t==='sales')await sales();
@@ -190,6 +194,10 @@ async function loadTab(t){
   if(t==='inventory')await inventory();
   if(t==='reviews')await reviews();
  }catch(e){if(!e.authHandled)note(e.message,true)}
+ finally{
+  if(timer)window.clearTimeout(timer);
+  if(loaderShown&&overlay){overlay.classList.remove('is-visible');overlay.setAttribute('aria-hidden','true');section?.removeAttribute('aria-busy')}
+ }
 }
 async function overview(force=false){
  if(isHandlingAuthError)return false;
