@@ -130,3 +130,17 @@ canvas{max-width:100%}
 #dashboard-view .kpi-card.is-ready::after{opacity:0;animation:none}
 @keyframes chhala-kpi-shimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}
 @media(prefers-reduced-motion:reduce){#dashboard-view .kpi-card .kpi-value,#dashboard-view .kpi-card::after{transition:none}#dashboard-view .kpi-card.is-loading::after{animation:none;background:#e6dfd2}}
+
+/* Branded loading transition for asynchronously loaded admin sections. */
+.admin-home-link{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;border-radius:8px}
+.admin-home-link:focus-visible{outline:2px solid var(--ch-gold);outline-offset:5px}
+.admin-home-link p{margin:0}
+.admin-loading{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(250,248,243,.97);color:var(--ch-espresso);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 220ms ease,visibility 220ms ease}
+.admin-loading.is-visible{opacity:1;visibility:visible}
+.admin-loading__inner{display:grid;justify-items:center;gap:15px;width:min(360px,78vw)}
+.admin-loading__wordmark{font:italic 500 clamp(48px,8vw,76px)/.9 "Cormorant Garamond",Georgia,serif;letter-spacing:-.035em}
+.admin-loading__inner>p{margin:0;color:var(--ch-muted);font:500 8px/1.4 Inter,Arial,sans-serif;letter-spacing:.27em;text-align:center}
+.admin-loading__rule{position:relative;display:block;width:110px;height:1px;margin-top:10px;overflow:hidden;background:#d8cebf}
+.admin-loading__rule i{position:absolute;inset:0;display:block;background:var(--ch-gold);transform:scaleX(0);transform-origin:left;animation:admin-loader-sweep 1.35s cubic-bezier(.55,.05,.25,1) infinite}
+@keyframes admin-loader-sweep{0%{transform:scaleX(0);transform-origin:left}55%{transform:scaleX(1);transform-origin:left}56%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@media(prefers-reduced-motion:reduce){.admin-loading{transition:none}.admin-loading__rule i{animation:none;transform:scaleX(1)}}
