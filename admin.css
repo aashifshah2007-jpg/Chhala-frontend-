@@ -120,3 +120,13 @@ canvas{max-width:100%}
 .order-item-link{color:inherit;text-decoration:none;border-radius:7px}
 .order-item-link:hover{background:var(--ch-ivory);color:var(--ch-espresso)}
 .order-item-link:focus-visible{outline:2px solid var(--ch-gold);outline-offset:2px}
+
+/* KPI loading: fixed card geometry with a warm sand shimmer and 220ms reveal. */
+#dashboard-view .kpi-card{position:relative;isolation:isolate;min-height:116px;overflow:hidden}
+#dashboard-view .kpi-card .kpi-value{min-height:1.25em;opacity:0;transition:opacity 220ms ease}
+#dashboard-view .kpi-card.is-ready .kpi-value{opacity:1}
+#dashboard-view .kpi-card::after{content:"";position:absolute;left:20px;bottom:27px;width:min(72%,170px);height:20px;border-radius:5px;background:linear-gradient(90deg,#f0eae0 0%,#e6dfd2 48%,#f0eae0 100%);background-size:220% 100%;opacity:0;pointer-events:none;transition:opacity 220ms ease}
+#dashboard-view .kpi-card.is-loading::after{opacity:1;animation:chhala-kpi-shimmer 1.25s ease-in-out infinite}
+#dashboard-view .kpi-card.is-ready::after{opacity:0;animation:none}
+@keyframes chhala-kpi-shimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}
+@media(prefers-reduced-motion:reduce){#dashboard-view .kpi-card .kpi-value,#dashboard-view .kpi-card::after{transition:none}#dashboard-view .kpi-card.is-loading::after{animation:none;background:#e6dfd2}}
