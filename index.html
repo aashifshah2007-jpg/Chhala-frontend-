@@ -41,13 +41,21 @@
   <header class="site-header" id="site-header"></header>
 
   <main>
-    <section class="hero category-hero" data-category-home="true" aria-label="Shop the CHHALA leather collections">
-      <div class="sr-only">
-        <p class="eyebrow">THE CHHALA STUDIO · LEATHER GOODS</p>
-        <h1 id="hero-title">Leather, considered.</h1>
-        <p id="hero-sub">Bags, jackets and gloves shaped for everyday expression.</p>
-        <a class="btn" href="#catalog">Explore the collection</a>
-      </div>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">01 / 05 — THE SIGNATURE COLLECTION</p>
+      <h1 id="hero-title">Crafted to accompany every journey.</h1>
+      <p id="hero-sub">Discover the CHHALA collection.</p>
+      <a class="btn" href="#catalog">Explore collection</a>
+    </section>
+
+    <section id="our-story" class="our-story" aria-labelledby="our-story-title">
+      <p class="eyebrow">02 — OUR STORY</p>
+      <h2 id="our-story-title">Made with intention.</h2>
+      <p>CHHALA brings together expressive silhouettes, tactile materials and everyday utility. Each piece begins with a respect for material, form and the small details that give leather its character.</p>
+      <a class="btn btn--ghost" href="about.html">Discover our story</a>
+    </section>
+
+    <section class="category-hero" aria-label="Shop the CHHALA leather collections">
       <div class="category-hero__grid">
         <a class="category-panel category-panel--bags" href="#catalog" data-category-link="Bags" aria-label="Shop leather bags">
           <img data-critical-hero src="https://ucwcmdzqzslmftgbqovj.supabase.co/storage/v1/object/public/product-images/bags/amore_01.webp" alt="" width="900" height="1200" loading="eager" fetchpriority="high" decoding="async">
@@ -70,7 +78,7 @@
     <section id="catalog" class="signature-section" aria-labelledby="catalog-title">
       <div class="signature-section__heading">
         <div>
-          <p class="eyebrow">02 — THE CHHALA EDIT</p>
+          <p class="eyebrow">03 — THE CHHALA EDIT</p>
           <h2 id="catalog-title">Signature Pieces</h2>
         </div>
         <p class="signature-section__note">Considered forms. Quiet character. Made to be kept.</p>
@@ -101,7 +109,7 @@
       </a>
     </section>
 
-    <section id="craft" class="editorial-split craft-section" aria-labelledby="craft-title">
+    <section id="craft" class="editorial-split craft-section" aria-labelledby="craft-title" data-editorial-preview="craft">
       <div class="craft-section__visual">
         <img src="https://ucwcmdzqzslmftgbqovj.supabase.co/storage/v1/object/public/product-images/gloves/second-skin_04.webp" alt="Close detail of CHHALA leather craftsmanship" width="1200" height="1500" loading="lazy" decoding="async">
         <button class="craft-hotspot craft-hotspot--one is-active" type="button" data-craft-detail="0" aria-label="Inspect saddle stitching" aria-pressed="true"><span></span></button>
@@ -110,7 +118,7 @@
         <span class="craft-section__image-caption">MATERIAL STUDY · 01 / 03</span>
       </div>
       <div class="craft-section__copy">
-        <p class="editorial-kicker">03 — INSIDE THE MAKING</p>
+        <p class="editorial-kicker">04 — INSIDE THE MAKING</p>
         <h2 id="craft-title">Inspect the craft.</h2>
         <p class="craft-intro">The character of a piece lives in the details: the line of a stitch, the weight of a fitting, the honest surface of leather.</p>
         <div class="craft-detail-card" aria-live="polite">
@@ -123,7 +131,7 @@
     </section>
 
     <section id="about" class="studio-note">
-      <p class="eyebrow">04 — THE STUDIO</p>
+      <p class="eyebrow">05 — THE STUDIO</p>
       <h2>Made to become part of your story.</h2>
       <p>CHHALA brings together expressive silhouettes, tactile materials and everyday utility — shaped with a point of view that feels distinctly its own.</p>
       <a class="btn btn--ghost" href="about.html">Our story</a>
@@ -148,5 +156,6 @@
   <script defer src="js/loader.js"></script>
   <script type="module" src="js/hero-slider.js"></script>
   <script defer src="js/motion.js"></script>
+  <script defer src="js/editorial-preview.js"></script>
 </body>
 </html>

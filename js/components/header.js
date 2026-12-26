@@ -10,7 +10,8 @@ export function mountHeader(root, { config, onCartClick }) {
       '<a href="index.html#catalog" data-nav-category="Bags">Bags</a>' +
       '<a href="index.html#catalog" data-nav-category="Jackets">Jackets</a>' +
       '<a href="index.html#catalog" data-nav-category="Gloves">Gloves</a>' +
-      '<a href="craftsmanship.html">Craft</a>' +
+      '<a href="lookbook.html" data-editorial-preview="lookbook">Lookbook</a>' +
+      '<a href="craftsmanship.html" data-editorial-preview="craft">Craft</a>' +
     '</nav>' +
     '<div class="site-tools">' +
       '<button class="site-icon" type="button" data-search-trigger aria-label="Search the collection" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg></button>' +
