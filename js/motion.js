@@ -59,6 +59,7 @@ function mountEditorialMotion() {
 }
 mountEditorialMotion();
 document.addEventListener('chhala:storefront', mountEditorialMotion);
+document.addEventListener('chhala:grid-rendered', mountEditorialMotion);
 
 const craftButtons = [...document.querySelectorAll('[data-craft-detail]')];
 const craftCard = document.querySelector('.craft-detail-card');
