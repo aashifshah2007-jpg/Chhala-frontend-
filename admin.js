@@ -14,8 +14,11 @@ function readDashboardCache(){
  }catch{return null}
 }
 function writeDashboardCache(payload){
- try{localStorage.setItem(DASHBOARD_CACHE_KEY,JSON.stringify({savedAt:Date.now(),payload}))}
- catch(error){console.warn('CHHALA dashboard cache could not be saved:',error)}
+ try{
+  // Do not persist customer names, phone numbers, addresses or order records in browser storage.
+  const {orders:privateOrders,...safePayload}=payload||{};
+  localStorage.setItem(DASHBOARD_CACHE_KEY,JSON.stringify({savedAt:Date.now(),payload:safePayload}));
+ }catch(error){console.warn('CHHALA dashboard cache could not be saved:',error)}
 }
 function setKpiLoading(loading,failed=false){
  document.querySelectorAll('#v-overview .kpi-card').forEach(card=>{
