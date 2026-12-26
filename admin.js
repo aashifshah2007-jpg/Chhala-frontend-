@@ -1,8 +1,47 @@
 import {config} from './js/config.js';import {esc} from './js/format.js';
 const $=id=>document.getElementById(id),API=(config.orders?.endpoint||'').replace(/\/+$/,''),c=config.admin||{};
 const createAdminClient=()=>c.supabaseUrl&&c.supabaseAnonKey?window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey):null;
-let sb=createAdminClient(),isHandlingAuthError=false,authPromise=null,overviewPromise=null,overviewLoaded=false;
+let sb=createAdminClient(),isHandlingAuthError=false,authPromise=null,overviewPromise=null,overviewLoaded=false,dashboardCacheUserId=null;
+const DASHBOARD_CACHE_KEY='chhala_dashboard_cache_v1';
 const money=n=>'NPR '+Number(n||0).toLocaleString('en-NP'),statuses=['In process','Completed','Returned'],payments=['In process','Verified','Rejected'];let orders=[],filter='All',line=null,donut=null,tab='overview',productView='active';
+function warmBackend(){if(!API)return;try{void fetch(API+'/api/health',{cache:'no-store',mode:'no-cors',credentials:'omit'}).catch(()=>{})}catch{}}
+warmBackend();
+function readDashboardCache(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(DASHBOARD_CACHE_KEY)||'null');
+  if(!dashboardCacheUserId||saved?.userId!==dashboardCacheUserId)return null;
+  const payload=saved?.payload;
+  return payload&&typeof payload==='object'&&('todayRevenue'in payload||'totalOrders'in payload)?payload:null;
+ }catch{return null}
+}
+function writeDashboardCache(payload){
+ try{
+  if(!dashboardCacheUserId)return;
+  // Do not persist customer names, phone numbers, addresses or order records in browser storage.
+  const {orders:privateOrders,...safePayload}=payload||{};
+  localStorage.setItem(DASHBOARD_CACHE_KEY,JSON.stringify({userId:dashboardCacheUserId,savedAt:Date.now(),payload:safePayload}));
+ }catch(error){console.warn('CHHALA dashboard cache could not be saved:',error)}
+}
+function setKpiLoading(loading,failed=false){
+ document.querySelectorAll('#v-overview .kpi-card').forEach(card=>{
+  card.classList.toggle('is-loading',loading);
+  card.classList.toggle('is-ready',!loading);
+  card.setAttribute('aria-busy',String(loading));
+ });
+ if(failed){
+  ['today','week','month','topitem','ordercount'].forEach(id=>{const node=$(id);if(node)node.textContent='Unavailable'});
+ }
+}
+function paintDashboard(d){
+ if(!d||typeof d!=='object')throw new Error('The dashboard response was empty or invalid.');
+ $('today').textContent=money(d.todayRevenue);
+ $('week').textContent=money(d.weeklyRevenue);
+ $('month').textContent=money(d.monthlyRevenue);
+ $('topitem').textContent=d.topItemsLabels?.[0]||'No sales yet';
+ $('ordercount').textContent=Number(d.totalOrders??0).toLocaleString('en-NP');
+ orders=Array.isArray(d.orders)?d.orders:[];
+ drawCharts(d);drawOrders();setKpiLoading(false);
+}
 function note(t,bad=false){$('notice').textContent=t||'';$('notice').className='text-sm mb-4 '+(bad?'text-red-400':'text-emerald-300')}
 async function api(path,opt={}){
  if(isHandlingAuthError){const blocked=new Error('Admin authentication has been blocked. Sign in again.');blocked.authHandled=true;throw blocked}
@@ -50,6 +89,8 @@ async function api(path,opt={}){
  return d;
 }
 async function resetLocalSupabaseSession(){
+ dashboardCacheUserId=null;
+ try{localStorage.removeItem(DASHBOARD_CACHE_KEY)}catch(error){console.warn('CHHALA could not clear the dashboard cache:',error)}
  try{
   const projectRef=new URL(c.supabaseUrl).hostname.split('.')[0];
   localStorage.removeItem('sb-'+projectRef+'-auth-token');
@@ -75,6 +116,8 @@ async function handleAuthFailure(status,code,message){
   showLoginMessage('Your admin session is no longer valid. Sign in again.');
   return;
  }
+ dashboardCacheUserId=null;
+ try{localStorage.removeItem(DASHBOARD_CACHE_KEY)}catch(error){console.warn('CHHALA could not clear the dashboard cache after access denial:',error)}
  const detail=code==='ADMIN_NOT_ALLOWED'
   ?'Access denied: this signed-in account is not listed in public.admins.'
   :'Access denied by the CHHALA backend. No automatic logout or retry was attempted.';
@@ -92,6 +135,7 @@ async function auth(){
     return;
    }
    const session=data?.session||null;
+   dashboardCacheUserId=session?.user?.id||null;
    $('login-view').classList.toggle('hidden',!!session);
    $('dashboard-view').classList.toggle('hidden',!session);
    if(session)await overview();
@@ -107,7 +151,7 @@ $('login-form').onsubmit=async e=>{
  try{
   const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});
   if(error){$('login-error').textContent=error.message;return}
-  isHandlingAuthError=false;overviewLoaded=false;overviewPromise=null;authPromise=null;
+  isHandlingAuthError=false;overviewLoaded=false;overviewPromise=null;authPromise=null;dashboardCacheUserId=null;
   $('password').value='';$('login-error').textContent='';
   await auth();
  }catch(error){$('login-error').textContent=error.message||'Could not sign in.'}
@@ -120,8 +164,10 @@ $('logout').onclick=async()=>{
  }catch(error){
   console.warn('CHHALA local sign-out failed; clearing this browser session anyway:',error);
  }finally{
+  try{localStorage.removeItem(DASHBOARD_CACHE_KEY)}catch(error){console.warn('CHHALA could not clear the dashboard cache on logout:',error)}
   await resetLocalSupabaseSession();
   isHandlingAuthError=false;overviewLoaded=false;overviewPromise=null;authPromise=null;
+  setKpiLoading(true);
   showLoginMessage('Signed out.');
  }
 };$('refresh').onclick=()=>refresh();
@@ -149,15 +195,23 @@ async function overview(force=false){
  if(isHandlingAuthError)return false;
  if(overviewLoaded&&!force)return true;
  if(overviewPromise)return overviewPromise;
+ const cachedPayload=readDashboardCache();
+ if(cachedPayload&&!isHandlingAuthError)paintDashboard(cachedPayload);
+ else setKpiLoading(true);
  overviewPromise=(async()=>{
   try{
    const d=await api('/api/admin/dashboard');
    if(isHandlingAuthError)return false;
-   $('today').textContent=money(d.todayRevenue);$('week').textContent=money(d.weeklyRevenue);$('month').textContent=money(d.monthlyRevenue);$('topitem').textContent=d.topItemsLabels?.[0]||'—';$('ordercount').textContent=d.totalOrders||0;orders=d.orders||[];drawCharts(d);drawOrders();
+   paintDashboard(d);
+   writeDashboardCache(d);
    overviewLoaded=true;
    return true;
   }catch(e){
-   if(!e.authHandled)note(e.message,true);
+   if(!e.authHandled){
+    if(cachedPayload)console.warn('CHHALA dashboard refresh failed; keeping the cached overview visible:',e.message);
+    else note(e.message,true);
+   }
+   if(!cachedPayload&&!isHandlingAuthError)setKpiLoading(false,true);
    return false;
   }
  })().finally(()=>{overviewPromise=null});
@@ -170,7 +224,23 @@ function orderItemsMarkup(items){return (items||[]).map(i=>'<a href="./?product=
 function drawOrders(){drawFilters();const q=$('search').value.toLowerCase(),list=orders.filter(o=>(filter==='All'||o.order_status===filter)&&(!q||[o.id,o.customer_name,o.phone_number,o.city].some(v=>String(v||'').toLowerCase().includes(q))));$('orders-count').textContent='('+list.length+')';$('orders').innerHTML=list.map(o=>'<tr class="border-t border-brand-line align-top"><td class="p-3 font-mono text-xs">'+esc(o.id)+'<div class="muted">'+esc(new Date(o.created_at).toLocaleString())+'</div></td><td class="p-3"><b>'+esc(o.customer_name)+'</b><div class="muted text-xs">'+esc(o.phone_number)+' · '+esc(o.city)+'</div><div class="muted text-xs">'+esc(o.address)+'</div></td><td class="p-3 text-xs">'+orderItemsMarkup(o.items)+'</td><td class="p-3">'+money(o.total_amount)+'</td><td class="p-3"><div class="muted">'+esc(o.payment_method)+'</div><select class="field mt-1" data-order="'+esc(o.id)+'" data-field="payment">'+payments.map(s=>'<option '+(s===o.payment_status?'selected':'')+'>'+s+'</option>').join('')+'</select></td><td class="p-3"><select class="field" data-order="'+esc(o.id)+'" data-field="status">'+statuses.map(s=>'<option '+(s===o.order_status?'selected':'')+'>'+s+'</option>').join('')+'</select></td><td class="p-3">'+(o.screenshot_signed_url?'<button class="btn" data-proof="'+esc(o.screenshot_signed_url)+'">View</button>':'—')+'</td></tr>').join('')||'<tr><td colspan="7" class="p-5 text-center muted">No matching orders.</td></tr>'}
 $('orders').onchange=async e=>{const x=e.target.closest('[data-order]');if(!x)return;try{const pay=x.dataset.field==='payment';await api('/api/admin/orders/'+encodeURIComponent(x.dataset.order)+'/'+(pay?'payment':'status'),{method:'PATCH',body:JSON.stringify(pay?{paymentStatus:x.value}:{orderStatus:x.value})});await overview(true);note('Order updated.')}catch(err){note(err.message,true);await overview(true)}};
 $('orders').onclick=e=>{const b=e.target.closest('[data-proof]');if(b){$('proof').src=b.dataset.proof;$('modal').classList.remove('hidden');$('modal').classList.add('flex')}};$('close').onclick=()=>{$('modal').classList.add('hidden');$('modal').classList.remove('flex');$('proof').src=''};
-async function sales(){const d=await api('/api/admin/sales?period='+$('period').value);$('sales-total').textContent=money(d.totalRevenue);$('tracked').textContent=d.productsTracked||0;$('range').textContent=d.from+' — '+d.to;rank('earning-top',d.topEarning);rank('earning-low',d.leastEarning)}
+function setSalesKpiLoading(loading){
+ document.querySelectorAll('#v-sales .kpi-card').forEach(card=>{
+  card.classList.toggle('is-loading',loading);
+  card.classList.toggle('is-ready',!loading);
+  card.setAttribute('aria-busy',String(loading));
+ });
+}
+async function sales(){
+ setSalesKpiLoading(true);
+ try{
+  const d=await api('/api/admin/sales?period='+$('period').value);
+  $('sales-total').textContent=money(d.totalRevenue);
+  $('tracked').textContent=Number(d.productsTracked??0).toLocaleString('en-NP');
+  $('range').textContent=d.from+' — '+d.to;
+  rank('earning-top',d.topEarning);rank('earning-low',d.leastEarning);
+ }finally{setSalesKpiLoading(false)}
+}
 function rank(id,arr){$(id).innerHTML=(arr||[]).map((p,i)=>'<div class="flex items-center gap-3 py-3 border-b border-brand-line">'+(p.image?'<img src="'+esc(p.image)+'" class="w-14 h-14 rounded object-cover" alt="">':'')+'<div class="flex-1"><b>'+esc(p.name)+'</b><div class="muted text-xs">'+esc(p.unitsSold)+' units · '+esc(p.orderCount)+' orders</div></div><b>'+money(p.revenue)+'</b></div>').join('')||'<p class="muted">No sales in this period.</p>'}
 $('period').onchange=()=>sales().catch(e=>note(e.message,true));
 function parseColourText(value){const parts=String(value||'').split(',').map(part=>part.trim()).filter(Boolean);const colours=parts.map(part=>{const [name,hex]=part.split(':');return{name:(name||'').trim(),hex:(hex||'').trim()}});if(colours.some(c=>!c.name||c.name.length>30||!/^#[0-9a-fA-F]{6}$/.test(c.hex)))throw Error('Use colour format Name:#RRGGBB, for example Black:#171717.');return colours}
